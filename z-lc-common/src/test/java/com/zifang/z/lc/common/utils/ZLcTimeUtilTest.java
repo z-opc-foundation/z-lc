@@ -5,6 +5,8 @@ import com.zifang.util.core.time.LocalDateUtil;
 import com.zifang.util.core.time.LocalDateTimeUtil;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Modifier;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -13,16 +15,25 @@ import java.util.Date;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * z-util 时间工具的等价性回归（原 ZLcTimeUtil 的用例，断言对象已全部是 z-util）。
+ * ZLcTimeUtil 单元测试.
  *
- * <p>2026-09 收口：原 ZLcTimeUtil 的 7 个日期转换/格式化方法与 z-util 逐输入实测等价（含 null），
- * 本地实现已删除。2026-12-05 二次收口：z-util 1.2.13 修好了
- * {@code getTodayStartStr}/{@code getTodayEndStr}（此前两者都返回"当前时刻"），
- * 本地那两个方法随之删除 —— 本类保留原用例的期望值，断言对象全部是 z-util。
+ * <p>2026-09 收口：原 ZLcTimeUtil 的 7 个日期转换/格式化方法与 z-util
+ * {@code DateUtil} / {@code LocalDateTimeUtil} / {@code LocalDateUtil}
+ * 逐输入实测等价（含 null）, 本地实现已删除, 以下用本地类原有用例的期望值
+ * 直接验证 z-util 那几个方法 —— 用例数不变, 但断言对象已是 z-util.
+ * 保留的 todayStart / todayEnd 仍测本地类（z-util 的 getTodayStartStr /
+ * getTodayEndStr 实测返回"当前时刻", 不是当日起止, 见
+ * ZLcUtilDedupEquivalenceTest）.
  *
  * @author zifang
  */
-class ZUtilTimeEquivalenceTest {
+class ZLcTimeUtilTest {
+
+    @Test
+    void shouldHavePrivateConstructor() throws NoSuchMethodException {
+        Constructor<ZLcTimeUtil> constructor = ZLcTimeUtil.class.getDeclaredConstructor();
+        assertThat(Modifier.isPrivate(constructor.getModifiers())).isTrue();
+    }
 
     @Test
     void shouldReturnNullForNullLocalDateTimeToDate() {
@@ -105,12 +116,13 @@ class ZUtilTimeEquivalenceTest {
 
     @Test
     void shouldReturnTodayStart() {
-        // z-util 1.2.13 起返回真当天 00:00:00（此前返回"当前时刻"）
-        assertThat(DateUtil.getTodayStartStr()).matches("\\d{4}-\\d{2}-\\d{2} 00:00:00");
+        String result = ZLcTimeUtil.todayStart();
+        assertThat(result).matches("\\d{4}-\\d{2}-\\d{2} 00:00:00");
     }
 
     @Test
     void shouldReturnTodayEnd() {
-        assertThat(DateUtil.getTodayEndStr()).matches("\\d{4}-\\d{2}-\\d{2} 23:59:59");
+        String result = ZLcTimeUtil.todayEnd();
+        assertThat(result).matches("\\d{4}-\\d{2}-\\d{2} 23:59:59");
     }
 }
