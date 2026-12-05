@@ -127,17 +127,13 @@ class ZLcUtilDedupEquivalenceTest {
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd")));
     }
 
-    /** z-util 的 todayStartStr/todayEndStr 不是当日起止 —— 这就是 ZLcTimeUtil 只留两个方法的原因. */
+    /** z-util 1.2.13 起 getTodayStartStr/getTodayEndStr 已是真当日起止 ⇒ 本地实现已删除. */
     @Test
-    void localTodayStartEndStillNeededBecauseZUtilReturnsNow() {
-        String local = ZLcTimeUtil.todayStart();
-        assertThat(local).endsWith(" 00:00:00");
-        assertThat(ZLcTimeUtil.todayEnd()).endsWith(" 23:59:59");
-
-        // DateUtil.getTodayStartStr()/getTodayEndStr() 实测都是 format(new Date(), 默认格式),
-        // 即"当前时刻", 且两个方法实现完全相同 —— 不能用来顶掉本地方法.
-        assertThat(DateUtil.getTodayStartStr()).isEqualTo(DateUtil.getTodayEndStr());
-        assertThat(ZLcTimeUtil.todayStart()).isNotEqualTo(DateUtil.getTodayStartStr());
+    void zUtilNowProvidesTodayStartAndEnd() {
+        assertThat(DateUtil.getTodayStartStr()).endsWith(" 00:00:00");
+        assertThat(DateUtil.getTodayEndStr()).endsWith(" 23:59:59");
+        // 曾经两者实现相同、都返回"当前时刻"（旧差异锁就锁在这里）；现在必须不同
+        assertThat(DateUtil.getTodayStartStr()).isNotEqualTo(DateUtil.getTodayEndStr());
     }
 
     /** 顶掉 ZLcMDCThreadPoolExecutor：构造签名与池内传播一致, 且不再污染调用线程 MDC. */
