@@ -8,8 +8,6 @@ import com.zifang.z.lc.core.undo.entity.DataChangeEntity;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +28,6 @@ import java.util.Map;
  * <p>
  * 鉴权: 与 runtime CRUD 一致, 直连模式不拦截, 由上游网关 z-ctc 统一负责.
  */
-@Tag(name = "低代码-撤销重做")
 @RestController
 @RequestMapping("/api/lc/undo")
 public class UndoController {
@@ -46,7 +43,6 @@ public class UndoController {
     /**
      * 撤销该实体作用域内最近一次未被撤销的变更.
      */
-    @Operation(summary = "撤销上一次数据变更")
     @PostMapping("/undo")
     @BizApi(summary = "撤销该实体作用域内最近一次未被撤销的变更", description = "撤销该实体作用域内最近一次未被撤销的变更.", tags = { "z-lc" })
     public Result<Map<String, Object>> undo(@RequestParam @BizParam(name = "entityCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String entityCode,
@@ -64,7 +60,6 @@ public class UndoController {
      * <p>
      * 注意: 重做「新建」时自增主键会变, 原 recordId 仍留在变更日志里以便追溯.
      */
-    @Operation(summary = "重做上一次被撤销的变更")
     @PostMapping("/redo")
     @BizApi(summary = "重做最近一次被撤销的变更", description = "重做最近一次被撤销的变更. 注意: 重做「新建」时自增主键会变, 原 recordId 仍留在变更日志里以便追溯.", tags = { "z-lc" })
     public Result<Map<String, Object>> redo(@RequestParam @BizParam(name = "entityCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String entityCode,
@@ -80,7 +75,6 @@ public class UndoController {
     /**
      * 变更历史 (倒序). 返回前像/后像便于 UI 展示"将要回退成什么".
      */
-    @Operation(summary = "数据变更历史")
     @GetMapping("/history")
     @BizApi(summary = "变更历史 (倒序). 返回前像/后像便于 UI 展示\"将要回退成什么\"", description = "变更历史 (倒序). 返回前像/后像便于 UI 展示\"将要回退成什么\".", tags = { "z-lc" })
     public Result<List<Map<String, Object>>> history(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,

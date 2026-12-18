@@ -9,8 +9,6 @@ import com.zifang.z.lc.core.schema.SchemaAdminService;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.ObjectProvider;
@@ -45,7 +43,6 @@ import java.util.Map;
  * POST /api/lc/admin/db/table/oc_order/import?tenantCode=DEFAULT&appCode=crm
  * }</pre>
  */
-@Tag(name = "低代码-DB表映射")
 @RestController
 @RequestMapping("/api/lc/admin/db")
 public class DbTableController {
@@ -68,7 +65,6 @@ public class DbTableController {
      * 只透出非敏感元信息（id / name / type / credentialRef 引用），连接参数永不返回。
      * z-dms 未装配时返回 {@code available=false} + 空目录，前端据此降级。
      */
-    @Operation(summary = "数据源目录列表 (z-dms 桥接, 未装配时 available=false)")
     @GetMapping("/datasources")
     @BizApi(summary = "数据源目录列表（V1 数据源管理域，2026-10-26）", description = "数据源目录列表（V1 数据源管理域，2026-10-26）。 只透出非敏感元信息（id / name / type / credentialRef 引用），连接参数永不返回。 z-dms 未装配时返回 available=false + 空目录，前端据此降级。", tags = { "z-lc" })
     public Result<Map<String, Object>> listDataSources() {
@@ -91,7 +87,6 @@ public class DbTableController {
      * @param schema schema 名, 可空
      * @return 命中的表对应的 {@link EntityDefDTO} 列表
      */
-    @Operation(summary = "扫描数据库表 (前缀过滤; 可选 dataSourceId 指向 z-dms 目录源)")
     @GetMapping("/tables")
     @BizApi(summary = "扫描数据库表 (前缀过滤), 即将表结构逆向映射为低代码模型预览", description = "扫描数据库表 (前缀过滤), 即将表结构逆向映射为低代码模型预览.", tags = { "z-lc" })
     public Result<List<EntityDefDTO>> scanTables(
@@ -117,7 +112,6 @@ public class DbTableController {
      * @param schema    schema 名, 可空
      * @return 映射后的 {@link EntityDefDTO}; 表不存在返回 404
      */
-    @Operation(summary = "单表映射预览 (不落库)")
     @GetMapping("/table")
     @BizApi(summary = "预览单张表的逆向映射结果 (不落库, 仅做结构转换)", description = "预览单张表的逆向映射结果 (不落库, 仅做结构转换).", tags = { "z-lc" })
     public Result<EntityDefDTO> previewTable(@RequestParam @BizParam(name = "tableName", type = BizField.FieldType.STRING, description = "表名", position = BizParam.Position.QUERY) String tableName,
@@ -152,7 +146,6 @@ public class DbTableController {
      * @param autoProvision 是否在导入后自动建表
      * @return 导入后的 {@link EntityDefDTO}; 表不存在返回 404, 业务校验失败返回 400
      */
-    @Operation(summary = "导入单张 DB 表为低代码模型")
     @PostMapping("/table/import")
     @BizApi(summary = "将单张 DB 表导入为低代码模型", description = "将单张 DB 表导入为低代码模型. 流程: 1) 逆向映射表结构; 2) 通过 SchemaAdminService#createEntity 注册为低代码模型, 内部会触发 CREATE 事件以使 RuntimeCrudController 可用; 3) 若 autoProvision=true, 尝试建表 (表已存在会被忽略).", tags = { "z-lc" })
     public Result<EntityDefDTO> importTable(@RequestParam @BizParam(name = "tableName", type = BizField.FieldType.STRING, description = "表名", position = BizParam.Position.QUERY) String tableName,
@@ -222,7 +215,6 @@ public class DbTableController {
      * @param autoProvision 是否在导入后自动建表
      * @return 成功导入的 {@link EntityDefDTO} 列表; 扫描为空时返回 404
      */
-    @Operation(summary = "批量导入 DB 表为低代码模型")
     @PostMapping("/tables/batch-import")
     @BizApi(summary = "批量将指定前缀的 DB 表导入为低代码模型", description = "批量将指定前缀的 DB 表导入为低代码模型. 流程: 1) 按前缀扫描; 2) 逐张注册为低代码模型 (单表失败不中断整体); 3) 若 autoProvision=true 同步建表 (表已存在忽略).", tags = { "z-lc" })
     public Result<java.util.List<EntityDefDTO>> batchImport(

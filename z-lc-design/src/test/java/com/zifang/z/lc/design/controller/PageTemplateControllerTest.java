@@ -129,12 +129,6 @@ public class PageTemplateControllerTest {
     }
 
     @Test
-    public void shouldHaveTagAnnotation() {
-        assertTrue(PageTemplateController.class.isAnnotationPresent(
-                io.swagger.v3.oas.annotations.tags.Tag.class));
-    }
-
-    @Test
     public void listServicesShouldBePublic() throws NoSuchMethodException {
         assertTrue(java.lang.reflect.Modifier.isPublic(
                 PageTemplateController.class.getMethod("listServices").getModifiers()));

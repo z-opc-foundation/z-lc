@@ -16,7 +16,6 @@ import org.springframework.context.annotation.Configuration;
  * 设计选择:
  * <ul>
  *   <li>不重复 @ComponentScan (避免覆盖既有扫描策略)</li>
- *   <li>提供 Knife4j Docket 分组 (z-lc-design 在 API 文档中独立展示)</li>
  *   <li>启动日志: 让业务方一眼看出"低代码设计态框架已就绪"</li>
  * </ul>
  */

@@ -6,14 +6,11 @@ import com.zifang.z.lc.core.permission.entity.PermissionEntity;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Tag(name = "低代码-权限管理")
 @RestController
 @RequestMapping("/api/lc/permission")
 public class PermissionController {
@@ -31,7 +28,6 @@ public class PermissionController {
     @Resource
     private PermissionService permissionService;
 
-    @Operation(summary = "权限列表")
     @GetMapping("/list")
     @BizApi(summary = "list", description = "", tags = { "z-lc" })
     public Result<List<PermissionEntity>> list(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,
@@ -48,7 +44,6 @@ public class PermissionController {
         return Result.success(permissionService.listByApp(DEFAULT_TENANT, appCode));
     }
 
-    @Operation(summary = "授予权限")
     @PostMapping("/grant")
     @BizApi(summary = "grant", description = "", tags = { "z-lc" })
     public Result<PermissionEntity> grant(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PermissionEntity entity) {
@@ -58,7 +53,6 @@ public class PermissionController {
         return Result.success(permissionService.grant(entity));
     }
 
-    @Operation(summary = "撤销权限")
     @PostMapping("/revoke")
     @BizApi(summary = "revoke", description = "", tags = { "z-lc" })
     public Result<Boolean> revoke(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PermissionEntity entity) {
@@ -73,7 +67,6 @@ public class PermissionController {
         return Result.success(true);
     }
 
-    @Operation(summary = "检查权限")
     @GetMapping("/check")
     @BizApi(summary = "check", description = "", tags = { "z-lc" })
     public Result<Boolean> check(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,

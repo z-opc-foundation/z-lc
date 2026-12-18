@@ -9,8 +9,6 @@ import com.zifang.z.lc.core.schema.SchemaAdminService;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +36,6 @@ import java.util.Map;
  *   <li>POST   /api/lc/admin/app/{appCode}/provision-all — 批量建表</li>
  * </ul>
  */
-@Tag(name = "低代码-Schema管理")
 @RestController
 @RequestMapping("/api/lc/admin")
 public class SchemaAdminController {
@@ -56,7 +53,6 @@ public class SchemaAdminController {
      * @param req 应用请求体
      * @return 创建后的 {@link AppDTO}
      */
-    @Operation(summary = "创建应用")
     @PostMapping("/app/create")
     @BizApi(summary = "创建一个新应用 (App), 业务校验失败时返回 400", description = "创建一个新应用 (App), 业务校验失败时返回 400.", tags = { "z-lc" })
     public Result<AppDTO> createApp(@RequestBody @BizParam(name = "req", type = BizField.FieldType.STRING, description = "应用请求体", position = BizParam.Position.BODY) AppDTO req) {
@@ -80,7 +76,6 @@ public class SchemaAdminController {
      * @param size       每页大小
      * @return {@link PageResult} 应用分页结果
      */
-    @Operation(summary = "应用列表 (分页)")
     @PostMapping("/app/list")
     @BizApi(summary = "应用分页列表", description = "应用分页列表.", tags = { "z-lc" })
     public Result<PageResult<AppDTO>> listApps(
@@ -99,7 +94,6 @@ public class SchemaAdminController {
      * @param id 应用主键
      * @return {@link AppDTO}
      */
-    @Operation(summary = "应用详情")
     @GetMapping("/app")
     @BizApi(summary = "按 id 获取应用详情, 不存在时返回 404", description = "按 id 获取应用详情, 不存在时返回 404.", tags = { "z-lc" })
     public Result<AppDTO> getApp(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "应用主键", position = BizParam.Position.QUERY) Long id) {
@@ -114,7 +108,6 @@ public class SchemaAdminController {
      * @param req 更新内容
      * @return 受影响行数; 业务校验失败时返回 400
      */
-    @Operation(summary = "更新应用")
     @PutMapping("/app")
     @BizApi(summary = "更新指定 id 的应用", description = "更新指定 id 的应用.", tags = { "z-lc" })
     public Result<Integer> updateApp(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "应用主键", position = BizParam.Position.QUERY) Long id, @RequestBody @BizParam(name = "req", type = BizField.FieldType.STRING, description = "更新内容", position = BizParam.Position.BODY) AppDTO req) {
@@ -135,7 +128,6 @@ public class SchemaAdminController {
      * @param id 应用主键
      * @return 受影响行数
      */
-    @Operation(summary = "删除应用")
     @DeleteMapping("/app")
     @BizApi(summary = "删除指定 id 的应用", description = "删除指定 id 的应用.", tags = { "z-lc" })
     public Result<Integer> deleteApp(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "应用主键", position = BizParam.Position.QUERY) Long id) {
@@ -152,7 +144,6 @@ public class SchemaAdminController {
      * @param req        实体定义请求体
      * @return 创建后的 {@link EntityDefDTO}; 业务校验失败返回 400
      */
-    @Operation(summary = "创建实体 (含字段)")
     @PostMapping("/app/entity/create")
     @BizApi(summary = "在指定 app 下创建一个新实体 (含字段定义)", description = "在指定 app 下创建一个新实体 (含字段定义).", tags = { "z-lc" })
     public Result<EntityDefDTO> createEntity(
@@ -178,7 +169,6 @@ public class SchemaAdminController {
      * @param tenantCode 租户编码
      * @return 实体列表
      */
-    @Operation(summary = "实体列表")
     @GetMapping("/app/entity/list")
     @BizApi(summary = "列出指定 app 下的全部实体", description = "列出指定 app 下的全部实体.", tags = { "z-lc" })
     public Result<List<EntityDefDTO>> listEntities(
@@ -193,7 +183,6 @@ public class SchemaAdminController {
      * @param id 实体主键
      * @return {@link EntityDefDTO}
      */
-    @Operation(summary = "实体详情 (含字段)")
     @GetMapping("/entity")
     @BizApi(summary = "按 id 获取实体详情 (含字段定义), 不存在时返回 404", description = "按 id 获取实体详情 (含字段定义), 不存在时返回 404.", tags = { "z-lc" })
     public Result<EntityDefDTO> getEntity(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "实体主键", position = BizParam.Position.QUERY) Long id) {
@@ -208,7 +197,6 @@ public class SchemaAdminController {
      * @param req 实体更新内容
      * @return 受影响行数; 业务校验失败时返回 400
      */
-    @Operation(summary = "更新实体")
     @PutMapping("/entity")
     @BizApi(summary = "更新指定 id 的实体", description = "更新指定 id 的实体.", tags = { "z-lc" })
     public Result<Integer> updateEntity(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "实体主键", position = BizParam.Position.QUERY) Long id, @RequestBody @BizParam(name = "req", type = BizField.FieldType.STRING, description = "实体更新内容", position = BizParam.Position.BODY) EntityDefDTO req) {
@@ -229,7 +217,6 @@ public class SchemaAdminController {
      * @param id 实体主键
      * @return 受影响行数
      */
-    @Operation(summary = "删除实体")
     @DeleteMapping("/entity")
     @BizApi(summary = "删除指定 id 的实体", description = "删除指定 id 的实体.", tags = { "z-lc" })
     public Result<Integer> deleteEntity(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "实体主键", position = BizParam.Position.QUERY) Long id) {
@@ -247,7 +234,6 @@ public class SchemaAdminController {
      *
      * @param id 实体主键
      */
-    @Operation(summary = "为指定实体建表")
     @PostMapping("/entity/provision")
     @BizApi(summary = "为指定实体执行 DDL 建表, 返回这一支的结果 (状态 + DDL + 缺哪些列)", description = "为指定实体执行 DDL 建表, 返回这一支的结果 (状态 + DDL + 缺哪些列). 不再自己 catch Exception 拼 \"DDL execution failed: \" + ex.getMessage(): JDBC 的 message 里带着 SQL [CREATE TABLE ...]，那等于把物理表名和语句结构发给浏览器。 交给 LcExceptionHandler 兜 (它带 clientSafe)，坏消息的载体也统一成一处。", tags = { "z-lc" })
     public Result<ProvisionReport.Item> provisionTable(@RequestParam @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "实体主键", position = BizParam.Position.QUERY) Long id) {
@@ -261,7 +247,6 @@ public class SchemaAdminController {
      * 而且 Map 里有这个 entityCode 就等于宣布"建好了" —— 而 {@code IF NOT EXISTS} 对已存在的表
      * 是空操作，那份定义可能一列都没落地。现在一支坏只红自己，坏的那支带原因。
      */
-    @Operation(summary = "为某应用下所有实体批量建表")
     @PostMapping("/app/provision-all")
     @BizApi(summary = "为指定 app 下的所有实体逐个建表, 返回逐支结果 + 汇总 (建成几张、跳过几张、几张没建成)", description = "为指定 app 下的所有实体逐个建表, 返回逐支结果 + 汇总 (建成几张、跳过几张、几张没建成). 旧口径是 Map  + 整体 500: 第一个坏实体把其他实体的表一起挡住， 而且 Map 里有这个 entityCode 就等于宣布\"建好了\" —— 而 IF NOT EXISTS 对已存在的表 是空操作，那份定义可能一列都没落地。现在一支坏只红自己，坏的那支带原因。", tags = { "z-lc" })
     public Result<ProvisionReport> provisionAllTables(

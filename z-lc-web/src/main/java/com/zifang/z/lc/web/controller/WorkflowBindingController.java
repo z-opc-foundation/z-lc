@@ -9,8 +9,6 @@ import com.zifang.z.lc.core.workflow.entity.WorkflowFireEntity;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,7 +27,6 @@ import java.util.Map;
  * {@code /vocabulary} 存在的理由：界面上的"触发时机"此前是前端手抄的三份字符串，而引擎只兑现
  * {@code AFTER_CREATE}。清单改成从引擎这一侧问出来，抄错这件事就没有落脚处了。
  */
-@Tag(name = "低代码-流程绑定")
 @RestController
 @RequestMapping("/api/lc/workflow-binding")
 public class WorkflowBindingController {
@@ -39,7 +36,6 @@ public class WorkflowBindingController {
     @Resource
     private WorkflowBindingService workflowBindingService;
 
-    @Operation(summary = "流程绑定列表")
     @GetMapping("/list")
     @BizApi(summary = "list", description = "", tags = { "z-lc" })
     public Result<List<WorkflowBindingEntity>> list(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,
@@ -51,7 +47,6 @@ public class WorkflowBindingController {
         return Result.success(workflowBindingService.listByApp(DEFAULT_TENANT, appCode));
     }
 
-    @Operation(summary = "引擎真正兑现的触发事件（界面清单的唯一来源）")
     @GetMapping("/vocabulary")
     @BizApi(summary = "vocabulary", description = "", tags = { "z-lc" })
     public Result<Map<String, Object>> vocabulary() {
@@ -68,7 +63,6 @@ public class WorkflowBindingController {
         return Result.success(out);
     }
 
-    @Operation(summary = "创建流程绑定")
     @PostMapping("/create")
     @BizApi(summary = "create", description = "", tags = { "z-lc" })
     public Result<WorkflowBindingEntity> create(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) WorkflowBindingEntity entity) {
@@ -76,7 +70,6 @@ public class WorkflowBindingController {
         return Result.success(workflowBindingService.create(entity));
     }
 
-    @Operation(summary = "更新流程绑定")
     @PostMapping("/update")
     @BizApi(summary = "update", description = "", tags = { "z-lc" })
     public Result<WorkflowBindingEntity> update(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) WorkflowBindingEntity entity) {
@@ -86,7 +79,6 @@ public class WorkflowBindingController {
         return Result.success(workflowBindingService.update(entity));
     }
 
-    @Operation(summary = "删除流程绑定")
     @PostMapping("/delete")
     @BizApi(summary = "delete", description = "", tags = { "z-lc" })
     public Result<Boolean> delete(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) WorkflowBindingEntity entity) {
@@ -98,7 +90,6 @@ public class WorkflowBindingController {
         return Result.success(true);
     }
 
-    @Operation(summary = "某条记录的流程发起结局（STARTED/FAILED 逐条，含失败原因；分页读，total 是真总数）")
     @GetMapping("/fires")
     @BizApi(summary = "fires", description = "", tags = { "z-lc" })
     public Result<PageResult<WorkflowFireEntity>> fires(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,

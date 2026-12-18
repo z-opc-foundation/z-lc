@@ -16,8 +16,6 @@ import com.zifang.z.lc.report.render.EChartsRenderService;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,7 +45,6 @@ import java.util.Map;
  * FORM 部件的字段清单由 {@link EventReplayService} 回放实体得到，前端照单画表单、
  * 提交走既有 RuntimeCrud（零脚本缺省实现）。
  */
-@Tag(name = "低代码-页面")
 // 显式 bean 名: z-opc 同 JVM 防撞名 (MetaController 2026-10-03 实测教训)
 @RestController("lcPageController")
 @RequestMapping("/api/lc/page")
@@ -71,14 +68,12 @@ public class PageController {
     @Resource
     private ObjectProvider<EChartsRenderService> renderServiceProvider;
 
-    @Operation(summary = "创建页面")
     @PostMapping("/create")
     @BizApi(summary = "create", description = "", tags = { "z-lc" })
     public Result<PageDTO> create(@RequestBody @BizParam(name = "request", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PageCreateReq request) {
         return Result.success(pageService.createPage(request));
     }
 
-    @Operation(summary = "更新页面 (schema/pageName)")
     @PostMapping("/update")
     @BizApi(summary = "update", description = "", tags = { "z-lc" })
     public Result<?> update(@RequestBody @BizParam(name = "request", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PageUpdateReq request) {
@@ -89,7 +84,6 @@ public class PageController {
         return Result.success(dto);
     }
 
-    @Operation(summary = "删除页面 (逻辑删)")
     @PostMapping("/delete")
     @BizApi(summary = "delete", description = "", tags = { "z-lc" })
     public Result<Boolean> delete(@RequestBody @BizParam(name = "body", type = BizField.FieldType.JSON, description = "", position = BizParam.Position.BODY) Map<String, Long> body) {
@@ -97,14 +91,12 @@ public class PageController {
         return Result.success(true);
     }
 
-    @Operation(summary = "页面列表 (按应用)")
     @GetMapping("/list")
     @BizApi(summary = "list", description = "", tags = { "z-lc" })
     public Result<List<PageDTO>> list(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode) {
         return Result.success(pageService.listPages(DEFAULT_TENANT, appCode));
     }
 
-    @Operation(summary = "页面详情")
     @GetMapping("/{appCode}/{pageCode}")
     @BizApi(summary = "get", description = "", tags = { "z-lc" })
     public Result<PageDTO> get(@PathVariable("appCode") @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.PATH) String appCode,
@@ -117,7 +109,6 @@ public class PageController {
      * 页面渲染: schema → {layout, options, forms}。
      * options 供 UniversalRenderer 直接消费；forms 供前端画实体表单。
      */
-    @Operation(summary = "页面渲染 (组件树 → 渲染产物)")
     @GetMapping("/{appCode}/{pageCode}/render")
     @BizApi(summary = "页面渲染: schema → {layout, options, forms}", description = "页面渲染: schema → {layout, options, forms}。 options 供 UniversalRenderer 直接消费；forms 供前端画实体表单。", tags = { "z-lc" })
     public ResponseEntity<Result<Object>> render(@PathVariable("appCode") @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.PATH) String appCode,

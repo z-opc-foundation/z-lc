@@ -27,11 +27,6 @@ z-lc:
       base-url: ${Z_META_BASE_URL:http://localhost:8888}
     script:
       base-url: ${Z_SCRIPT_BASE_URL:http://localhost:8888}
-
-knife4j:
-  enable: true
-  setting:
-    language: zh_cn
 z:
   ext:
     # z-ext 预置埋点自登记控制台（运行期可被控制台切换扩展点实现）

@@ -6,14 +6,11 @@ import com.zifang.z.lc.core.pipeline.config.entity.PipelineConfigEntity;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Tag(name = "低代码-Pipeline配置")
 @RestController
 @RequestMapping("/api/lc/pipeline-config")
 public class PipelineConfigController {
@@ -21,7 +18,6 @@ public class PipelineConfigController {
     @Resource
     private PipelineConfigService pipelineConfigService;
 
-    @Operation(summary = "Pipeline配置列表")
     @GetMapping("/list")
     @BizApi(summary = "list", description = "", tags = { "z-lc" })
     public Result<List<PipelineConfigEntity>> list(@RequestParam @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,
@@ -33,21 +29,18 @@ public class PipelineConfigController {
         return Result.success(pipelineConfigService.listByApp(appCode));
     }
 
-    @Operation(summary = "创建Pipeline配置")
     @PostMapping("/create")
     @BizApi(summary = "create", description = "", tags = { "z-lc" })
     public Result<PipelineConfigEntity> create(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PipelineConfigEntity entity) {
         return Result.success(pipelineConfigService.create(entity));
     }
 
-    @Operation(summary = "更新Pipeline配置")
     @PostMapping("/update")
     @BizApi(summary = "update", description = "", tags = { "z-lc" })
     public Result<PipelineConfigEntity> update(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PipelineConfigEntity entity) {
         return Result.success(pipelineConfigService.update(entity));
     }
 
-    @Operation(summary = "删除Pipeline配置")
     @PostMapping("/delete")
     @BizApi(summary = "delete", description = "", tags = { "z-lc" })
     public Result<Boolean> delete(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PipelineConfigEntity entity) {
@@ -55,7 +48,6 @@ public class PipelineConfigController {
         return Result.success(true);
     }
 
-    @Operation(summary = "启用/禁用Pipeline")
     @PostMapping("/toggle")
     @BizApi(summary = "toggle", description = "", tags = { "z-lc" })
     public Result<Boolean> toggle(@RequestBody @BizParam(name = "entity", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) PipelineConfigEntity entity) {

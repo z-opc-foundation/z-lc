@@ -15,8 +15,6 @@ import com.zifang.z.lc.core.viewconfig.ViewConfigService;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -42,7 +40,6 @@ import java.util.Map;
  * {@link ViewConfigService} / {@link RelationService} / {@link FieldTypeRegistry}.
  * bundle 不带 appCode 时仅返回 {fieldTypes}, 且任何情况下都不会 500.
  */
-@Tag(name = "低代码-元数据聚合")
 // 显式 bean 名: z-opc 同 JVM 里还有 z-gw-admin 的 MetaController, 两边默认 bean 名都是
 // metaController ⇒ ConflictingBeanDefinitionException 让整个宿主起不来(2026-10-03 实测)。
 // 路径不冲突(/api/lc/meta vs /gw/admin), 只是名字撞。
@@ -78,7 +75,6 @@ public class MetaController {
      *
      * @return 至少 10 种逻辑类型的元数据
      */
-    @Operation(summary = "字段类型元数据")
     @GetMapping("/field-types")
     @BizApi(summary = "fieldType 注册表自描述. 每行 key 顺序即契约", description = "fieldType 注册表自描述. 每行 key 顺序即契约: fieldType/cellValueType/label/dbType/widget/sortable/groupable/filterable/inlineEditable/operators.", tags = { "z-lc" })
     public Result<List<Map<String, Object>>> fieldTypes() {
@@ -93,7 +89,6 @@ public class MetaController {
      * @param tenantCode 租户编码, 可空 (缺省 default)
      * @return Result 包裹的聚合 Map
      */
-    @Operation(summary = "应用元数据聚合包")
     @GetMapping("/bundle")
     @BizApi(summary = "应用元数据包. appCode 为空 → 仅返回 {fieldTypes}; 否则补齐 app/entities/dicts/views/relations", description = "应用元数据包. appCode 为空 → 仅返回 {fieldTypes}; 否则补齐 app/entities/dicts/views/relations. 单个下游聚合失败时降级为空集合, 绝不整体 500.", tags = { "z-lc" })
     public Result<Map<String, Object>> bundle(

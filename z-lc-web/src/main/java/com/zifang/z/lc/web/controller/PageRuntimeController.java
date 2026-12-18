@@ -10,8 +10,6 @@ import com.zifang.z.lc.schema.util.WidgetSchemaAdapter;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,7 +33,6 @@ import java.util.Map;
  * <p>返回的是归一化后的标准 schema（elements + layout.structure）：不管这条页面当初是
  * 用设计器搭的还是按旧报表写法存的，消费方拿到的永远是同一种结构。</p>
  */
-@Tag(name = "低代码-页面运行时")
 @RestController("lcPageRuntimeController")
 @RequestMapping("/api/lc/runtime/page")
 public class PageRuntimeController {
@@ -47,7 +44,6 @@ public class PageRuntimeController {
     @Resource
     private PageService pageService;
 
-    @Operation(summary = "读取页面运行态 schema")
     @GetMapping("/{appCode}/{pageCode}")
     @BizApi(summary = "get", description = "", tags = { "z-lc" })
     public ResponseEntity<Result<Object>> get(@PathVariable("appCode") @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.PATH) String appCode,

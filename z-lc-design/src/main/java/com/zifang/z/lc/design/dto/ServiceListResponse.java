@@ -1,6 +1,5 @@
 package com.zifang.z.lc.design.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,13 +9,10 @@ import java.util.List;
  * <p>
  * 用于 /api/lc/design/services 端点, 返回已注册的低代码服务统计与列表.
  */
-@Schema(description = "低代码服务列表响应")
 public class ServiceListResponse {
 
-    @Schema(description = "已注册服务总数")
     private int total;
 
-    @Schema(description = "服务列表")
     private List<ServiceEntry> services = new ArrayList<>();
 
     public ServiceListResponse() {
@@ -46,19 +42,14 @@ public class ServiceListResponse {
     /**
      * 单个低代码服务的标识信息.
      */
-    @Schema(description = "低代码服务标识")
     public static class ServiceEntry {
 
-        @Schema(description = "服务实现类全名")
         private String clazz;
 
-        @Schema(description = "服务 group 标识")
         private String group;
 
-        @Schema(description = "服务 code 标识")
         private String code;
 
-        @Schema(description = "服务名称")
         private String name;
 
         public ServiceEntry() {

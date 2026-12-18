@@ -234,21 +234,17 @@ public class CodeTemplateEngine {
         return "package com.zifang.generated.controller;\n\n" +
                 "import com.zifang.generated.entity." + className + ";\n" +
                 "import com.zifang.generated.service." + className + "Service;\n" +
-                "import io.swagger.v3.oas.annotations.Operation;\n" +
-                "import io.swagger.v3.oas.annotations.tags.Tag;\n" +
                 "import org.springframework.beans.factory.annotation.Autowired;\n" +
                 "import org.springframework.web.bind.annotation.*;\n\n" +
                 "import java.util.HashMap;\n" +
                 "import java.util.List;\n" +
                 "import java.util.Map;\n\n" +
                 "/**\n * " + className + " Controller (FEATURE006 T1 自动生成)\n */\n" +
-                "@Tag(name = \"" + className + " 管理\")\n" +
                 "@RestController\n" +
                 "@RequestMapping(\"/api/generated/" + urlPath + "\")\n" +
                 "public class " + className + "Controller {\n\n" +
                 "    @Autowired\n" +
                 "    private " + className + "Service service;\n\n" +
-                "    @Operation(summary = \"分页查询\")\n" +
                 "    @GetMapping(\"/page\")\n" +
                 "    public Map<String, Object> page(@RequestParam(defaultValue = \"1\") int pageNum,\n" +
                 "                                    @RequestParam(defaultValue = \"20\") int pageSize) {\n" +
@@ -256,27 +252,22 @@ public class CodeTemplateEngine {
                 "        r.put(\"data\", service.page(new com.baomidou.mybatisplus.extension.plugins.pagination.Page<>(pageNum, pageSize)));\n" +
                 "        return r;\n" +
                 "    }\n\n" +
-                "    @Operation(summary = \"根据 ID 查询\")\n" +
                 "    @GetMapping(\"/get\")\n" +
                 "    public " + className + " get(@RequestParam Long id) {\n" +
                 "        return service.getById(id);\n" +
                 "    }\n\n" +
-                "    @Operation(summary = \"创建\")\n" +
                 "    @PostMapping(\"/create\")\n" +
                 "    public boolean create(@RequestBody " + className + " entity) {\n" +
                 "        return service.save(entity);\n" +
                 "    }\n\n" +
-                "    @Operation(summary = \"更新\")\n" +
                 "    @PostMapping(\"/update\")\n" +
                 "    public boolean update(@RequestBody " + className + " entity) {\n" +
                 "        return service.updateById(entity);\n" +
                 "    }\n\n" +
-                "    @Operation(summary = \"删除\")\n" +
                 "    @DeleteMapping(\"/delete\")\n" +
                 "    public boolean delete(@RequestParam Long id) {\n" +
                 "        return service.removeById(id);\n" +
                 "    }\n\n" +
-                "    @Operation(summary = \"列表 (不分页)\")\n" +
                 "    @GetMapping(\"/list\")\n" +
                 "    public List<" + className + "> list() {\n" +
                 "        return service.list();\n" +

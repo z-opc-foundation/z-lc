@@ -6,8 +6,6 @@ import com.zifang.z.lc.core.adapter.CtcAdapter;
 import com.zifang.z.lc.core.adapter.MetaAdapter;
 import com.zifang.z.lc.web.health.DataSourceHealthProber;
 import com.zifang.z.meta.api.annotation.BizApi;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,7 +35,6 @@ import javax.sql.DataSource;
  * 信封本身仍是 {@code success:true/code:200}（它描述的是"这次健康检查请求成功回答了"，
  * 系统好不好由 {@code data.status} 说）。
  */
-@Tag(name = "低代码-健康检查")
 @RestController
 @RequestMapping("/api/lc/health")
 public class HealthController {
@@ -63,7 +60,6 @@ public class HealthController {
      *
      * @return status(UP/DOWN) + 每池明细 (name/status/database/url/latencyMs 或 detail) + adapters 概览
      */
-    @Operation(summary = "总体健康检查")
     @GetMapping("")
     @BizApi(summary = "总体健康检查: 对每个连接池真开一条连接跑 SELECT 1，全部通才算 UP", description = "总体健康检查: 对每个连接池真开一条连接跑 SELECT 1，全部通才算 UP.", tags = { "z-lc" })
     public Result<Map<String, Object>> health() {
@@ -82,7 +78,6 @@ public class HealthController {
      *
      * @return 每个 adapter 一个 Map, 字段为 name/priority/class
      */
-    @Operation(summary = "列出全部适配器")
     @GetMapping("/adapters")
     @BizApi(summary = "列出全部已注册 adapter 的详细信息: name, priority, 完整类名", description = "列出全部已注册 adapter 的详细信息: name, priority, 完整类名.", tags = { "z-lc" })
     public Result<List<Map<String, Object>>> adapters() {
@@ -100,7 +95,6 @@ public class HealthController {
      *
      * @return true 表示 z-meta 后端可达, false 表示不可达
      */
-    @Operation(summary = "探活 z-meta 适配器")
     @GetMapping("/meta-ping")
     @BizApi(summary = "探活 z-meta adapter", description = "探活 z-meta adapter.", tags = { "z-lc" })
     public Result<Boolean> metaPing() {
@@ -112,7 +106,6 @@ public class HealthController {
      *
      * @return true 表示 z-ctc 后端可达, false 表示不可达
      */
-    @Operation(summary = "探活 z-ctc 适配器")
     @GetMapping("/ctc-ping")
     @BizApi(summary = "探活 z-ctc adapter", description = "探活 z-ctc adapter.", tags = { "z-lc" })
     public Result<Boolean> ctcPing() {
