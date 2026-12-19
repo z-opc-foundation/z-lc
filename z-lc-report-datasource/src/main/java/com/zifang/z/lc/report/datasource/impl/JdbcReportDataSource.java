@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * JDBC 数据源：连接池、方言与取数全部委托 z-util-jdbc，本类只做报表侧的适配。
@@ -174,10 +175,6 @@ public class JdbcReportDataSource implements ReportDataSource, AutoCloseable {
     }
 
     private static String trimToNull(String value) {
-        if (value == null) {
-            return null;
-        }
-        String trimmed = value.trim();
-        return trimmed.isEmpty() ? null : trimmed;
+        return StringUtil.trimToNull(value);
     }
 }

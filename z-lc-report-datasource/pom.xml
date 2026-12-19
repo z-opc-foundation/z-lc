@@ -32,6 +32,10 @@
             <groupId>io.github.yuku123</groupId>
             <artifactId>z-util-parser-csv</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.yuku123</groupId>
+            <artifactId>z-util-core</artifactId>
+        </dependency>
         <!-- JDBC 源: z-boot-datasource-starter 一站式引入 druid + mybatis-plus + mysql-connector-j
              (替换此前直接引入 druid-spring-boot-starter + mysql-connector-j, 解 P-01 落库缺 MP 隐患)。
              那三件的面值不在这里写: starter 这一格由仓根 DM 钉 z-boot 1.0.17, 它带的第三方由地板供。 -->
