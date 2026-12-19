@@ -1,6 +1,7 @@
 package com.zifang.z.lc.core.pipeline.config;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.lc.core.pipeline.config.entity.PipelineConfigEntity;
 import com.zifang.z.lc.mapper.pipeline.PipelineConfigMapper;
 import com.zifang.z.meta.api.annotation.BizMethod;
@@ -115,7 +116,7 @@ public class PipelineConfigService {
     }
 
     private static boolean isBlank(String v) {
-        return v == null || v.trim().isEmpty();
+        return StringUtil.isBlank(v);
     }
 
     @BizMethod(name = "delete", module = "z-lc", description = "", operation = BizMethod.Operation.DELETE)

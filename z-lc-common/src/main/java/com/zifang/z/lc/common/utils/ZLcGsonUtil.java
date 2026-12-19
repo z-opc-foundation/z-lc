@@ -1,5 +1,6 @@
 package com.zifang.z.lc.common.utils;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.util.json.JsonUtil;
 
 import java.util.*;
@@ -297,6 +298,6 @@ public final class ZLcGsonUtil {
     }
 
     private static boolean isBlank(String str) {
-        return str == null || str.trim().isEmpty();
+        return StringUtil.isBlank(str);
     }
 }
