@@ -21,9 +21,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * {@code DateUtil} / {@code LocalDateTimeUtil} / {@code LocalDateUtil}
  * 逐输入实测等价（含 null）, 本地实现已删除, 以下用本地类原有用例的期望值
  * 直接验证 z-util 那几个方法 —— 用例数不变, 但断言对象已是 z-util.
- * 保留的 todayStart / todayEnd 仍测本地类（z-util 的 getTodayStartStr /
- * getTodayEndStr 实测返回"当前时刻", 不是当日起止, 见
- * ZLcUtilDedupEquivalenceTest）.
+ * 保留的 todayStart / todayEnd 现为 z-util DateUtil.getTodayStartStr /
+ * getTodayEndStr 的薄委托, 等价性见 ZLcUtilDedupEquivalenceTest.
  *
  * @author zifang
  */
