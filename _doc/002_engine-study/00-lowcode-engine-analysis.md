@@ -335,10 +335,10 @@ engine.runLogicFlow → Generator 执行器 → 节点 logic() → setState（me
 
 ### 8.1 它是什么
 
-- **源码仓**：`/Users/zifang/workplace/ceo_workplace/z-opc-foundation/z-render`
-- **npm 包**：`@yuku123/z-frontend-render` **1.1.0**（旧名 `@yuku123/render`/`z-render` 已废弃，lead 文档明确"旧名零残留"）
-- **定位**：组织共享的**前端渲染引擎**——后端是唯一事实源，本包只做 `schema → antd/echarts 组件` 的分发与视觉补全，**不含任何报表/低代码业务语义**
-- **消费方 3 处**（全锁 `^1.1.0`）：z-opc 主壳前端 / `z-lc-admin-ui` / `_frontend/z-lc-suit`
+- **源码仓**：`/Users/zifang/workplace/ceo_workplace/z-opc-foundation/z-frontend-render`（原目录名 z-render，2026-10-11 已更名）
+- **npm 包**：`@yuku123/z-frontend-render` **2.0.0**（旧名 `@yuku123/render`/`z-render` 已废弃，lead 文档明确"旧名零残留"；2026-12-19 起图表能力彻底隔离至独立包 `@yuku123/z-frontend-chart` 0.1.0）
+- **定位**：组织共享的**前端渲染引擎**——后端是唯一事实源，本包只做 `schema → antd 组件` 的分发与视觉补全，**不含任何报表/低代码业务语义**（图表部件由 `@yuku123/z-frontend-chart/react` 的 `VizChartWidget` 提供）
+- **消费方 3 处**（均随 2.0.0 锁 `^2.0.0`）：z-opc 主壳前端 / `z-lc-admin-ui` / `_frontend/z-lc-suit`
 
 ### 8.2 已有能力（对照参考引擎 renderer）
 
@@ -347,7 +347,7 @@ engine.runLogicFlow → Generator 执行器 → 节点 logic() → setState（me
 | schema→视图分发 | `UniversalRenderer` + `BUILTIN_WIDGETS`（LINE/BAR/PIE/KPI/TABLE/RAW），`widgetRenderers` prop 可覆盖分发，三级兜底 | ✅ 有，但是**单层扁平 widget 分发**，非递归组件树 |
 | 布局 | 12 栏栅格（`GRID_COLUMNS=12`/`ROW_H=60`），坐标摆放 | ✅ 有，等同页面域坐标编排，非树形插槽 |
 | 字段类型注册表 | `/fields` 子路径：9 主类型 + 3 合成键 + 7 widget 覆盖，一条目 owning 渲染/读写 7 面；`registerFieldDefinition` 可扩展 | ✅ 有，接近参考引擎物料协议的"渲染面"，但无属性面板(editConfig)/事件变量声明 |
-| ECharts option 补全 | `buildChartOption` + 懒加载 + 8 色色板 | ✅ 有 |
+| 图表能力（已外置） | 自研 Canvas 2D 引擎 + ECharts 适配层（`buildChartOption` + 懒加载 + 8 色色板）整体在 `@yuku123/z-frontend-chart`；渲染仓通过 `VizChartWidget` 消费，不再自带 `charts/` 与 `echarts` peer | ✅ 有 |
 | 大数据护栏 | MAX_RENDER_ROWS=200 / MAX_TREE_NODES=400 | ✅ 有 |
 | 双入口 / peer external / antd 5+6 双认 | 工程化成熟，有 deprecation 守卫测试 | ✅ 有 |
 
