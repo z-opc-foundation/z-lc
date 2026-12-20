@@ -18,6 +18,7 @@ import org.springframework.stereotype.Component;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Duration;
 import java.util.*;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * Ctc 适配器: 调用 z-ctc 的鉴权 API.
@@ -43,7 +44,7 @@ public class CtcAdapter implements Adapter {
     private String baseUrl;
 
     private static String asString(Object o) {
-        return o == null ? null : String.valueOf(o);
+        return StringUtil.toString(o);
     }
 
     /**

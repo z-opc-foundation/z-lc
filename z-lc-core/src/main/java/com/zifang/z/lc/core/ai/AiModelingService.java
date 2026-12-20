@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * AI 对话式产品制造服务 (F035 T9-T13)
@@ -414,7 +415,7 @@ public class AiModelingService {
     }
 
     private static String str(Object v) {
-        return v == null ? null : String.valueOf(v);
+        return StringUtil.toString(v);
     }
 
     private static Boolean bool(Object v) {

@@ -32,6 +32,7 @@ import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import javax.sql.DataSource;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * Schema 管理服务实现: App / Entity / Field CRUD + DDL 建表
@@ -894,7 +895,7 @@ public class SchemaAdminBizService implements SchemaAdminService {
     }
 
     private static String str(Object v) {
-        return v == null ? null : String.valueOf(v);
+        return StringUtil.toString(v);
     }
 
     /** 只放行 [A-Za-z0-9_] 的标识符进 DDL 尾部子句，其余一律当"问不到"处理。 */
