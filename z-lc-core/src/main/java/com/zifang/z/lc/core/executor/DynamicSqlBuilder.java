@@ -411,7 +411,7 @@ public class DynamicSqlBuilder {
             return out;
         }
         for (Map.Entry<String, List<String>> entry : aggregations.entrySet()) {
-            String code = entry.getKey() == null ? "" : entry.getKey().trim();
+            String code = StringUtil.trimToEmpty(entry.getKey());
             FieldDefDTO field = fieldIndex.get(code);
             if (field == null || !code.matches(IDENT_REGEX)) {
                 throw new IllegalArgumentException("Unknown aggregation field: " + code);
