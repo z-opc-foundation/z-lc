@@ -104,7 +104,7 @@ public final class PipelineStages {
 
     /** 某一档真被处理的 config 键 (今天对所有档都是空清单). */
     public static List<String> configKeysOf(String stageType) {
-        List<String> keys = stageType == null ? null : CONFIG_KEYS_BY_TYPE.get(stageType.trim());
+        List<String> keys = CONFIG_KEYS_BY_TYPE.get(StringUtil.trim(stageType));
         return keys == null ? Collections.<String>emptyList()
                 : Collections.unmodifiableList(new ArrayList<String>(keys));
     }
@@ -146,7 +146,7 @@ public final class PipelineStages {
 
     /** 阶段类型对应的处理器名; 未登记的类型返回 null (调用方必须拒, 不能跳过). */
     public static String processorNameFor(String stageType) {
-        return stageType == null ? null : PROCESSOR_BY_TYPE.get(stageType.trim());
+        return PROCESSOR_BY_TYPE.get(StringUtil.trim(stageType));
     }
 
     /**
