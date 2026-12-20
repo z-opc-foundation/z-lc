@@ -100,16 +100,16 @@ public class JdbcReportDataSource implements ReportDataSource, AutoCloseable {
         dto.setDatasourceCode(code);
         dto.setDatasourceName(def.getName());
         dto.setDatasourceType(p.getOrDefault(PROP_DIALECT, DEFAULT_DIALECT));
-        dto.setJdbcUrl(trimToNull(p.get(PROP_URL)));
+        dto.setJdbcUrl(StringUtil.trimToNull(p.get(PROP_URL)));
         dto.setUserName(p.get(PROP_USERNAME));
         dto.setPw(p.get(PROP_PASSWORD));
         if (dto.getJdbcUrl() == null) {
             // host 可否省略由方言决定 (H2 内存库就没有 host), 缺了会在拼串时报出来
-            dto.setDatasourceUrl(trimToNull(p.get(PROP_HOST)));
+            dto.setDatasourceUrl(StringUtil.trimToNull(p.get(PROP_HOST)));
             dto.setSchemaMark(requireProp(p, PROP_DATABASE));
             dto.setUserName(requireProp(p, PROP_USERNAME));
             // 端口缺省交给方言：MySQL 3306、PG 5432，避免在此硬编码某一家
-            String port = trimToNull(p.get(PROP_PORT));
+            String port = StringUtil.trimToNull(p.get(PROP_PORT));
             dto.setPortNumber(port == null ? null : Integer.valueOf(port));
         }
         return dto;
@@ -167,14 +167,11 @@ public class JdbcReportDataSource implements ReportDataSource, AutoCloseable {
     }
 
     private static String requireProp(Map<String, String> p, String key) {
-        String v = trimToNull(p.get(key));
+        String v = StringUtil.trimToNull(p.get(key));
         if (v == null) {
             throw new IllegalArgumentException("dataSource property required: " + key);
         }
         return v;
     }
 
-    private static String trimToNull(String value) {
-        return StringUtil.trimToNull(value);
-    }
 }
