@@ -1,6 +1,7 @@
 package com.zifang.z.lc.core.pipeline.config;
 
 import com.zifang.util.json.JsonCursor;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.util.json.JsonUtil;
 
 import java.util.ArrayList;
@@ -180,7 +181,7 @@ public final class PipelineStages {
      * 就会被 {@link #validateAndResolve} 拒。
      */
     public static Resolution resolve(String triggerEvent, String stagesJson) {
-        String trigger = triggerEvent == null ? null : triggerEvent.trim();
+        String trigger = StringUtil.trim(triggerEvent);
         if (trigger == null || trigger.isEmpty()) {
             throw new IllegalArgumentException("触发事件不能为空, 引擎当前只支持 " + join(SUPPORTED_TRIGGERS));
         }

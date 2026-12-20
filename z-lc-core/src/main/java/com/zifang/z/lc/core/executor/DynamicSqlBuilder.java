@@ -1,6 +1,7 @@
 package com.zifang.z.lc.core.executor;
 
 import com.zifang.z.lc.common.dto.AggregateQueryDTO;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.lc.common.dto.EntityDefDTO;
 import com.zifang.z.lc.common.dto.FieldDefDTO;
 import com.zifang.z.lc.common.dto.QueryConditionDTO;
@@ -419,7 +420,7 @@ public class DynamicSqlBuilder {
                 continue;
             }
             for (String fn : entry.getValue()) {
-                String upper = fn == null ? "" : fn.trim().toUpperCase();
+                String upper = StringUtil.trimToEmpty(fn).toUpperCase();
                 if (!NUMERIC_FUNCTIONS.contains(upper) && !UNIVERSAL_FUNCTIONS.contains(upper)) {
                     throw new IllegalArgumentException("Unsupported aggregation function: " + fn);
                 }

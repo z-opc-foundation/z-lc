@@ -1,6 +1,7 @@
 package com.zifang.z.lc.core.workflow;
 
 import com.zifang.z.lc.core.workflow.entity.WorkflowBindingEntity;
+import com.zifang.util.core.lang.StringUtil;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -80,7 +81,7 @@ public final class WorkflowTriggers {
     }
 
     private static String rejectTrigger(String triggerEvent) {
-        String trimmed = triggerEvent == null ? null : triggerEvent.trim();
+        String trimmed = StringUtil.trim(triggerEvent);
         if (trimmed != null && UNIMPLEMENTED.containsKey(trimmed)) {
             return "触发事件 [" + trimmed + "] 引擎兑现不了：" + UNIMPLEMENTED.get(trimmed)
                     + "。当前可登记的只有 " + join(IMPLEMENTED);
@@ -90,7 +91,7 @@ public final class WorkflowTriggers {
 
     /** 为什么这个事件被拒（null = 可以登记）。给界面/接口文档用的同一份说法。 */
     public static String reasonUnavailable(String triggerEvent) {
-        String trimmed = triggerEvent == null ? null : triggerEvent.trim();
+        String trimmed = StringUtil.trim(triggerEvent);
         if (isImplemented(trimmed)) {
             return null;
         }
