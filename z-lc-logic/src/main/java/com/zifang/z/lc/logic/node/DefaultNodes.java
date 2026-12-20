@@ -1,5 +1,6 @@
 package com.zifang.z.lc.logic.node;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.lc.logic.context.ExecutionContext;
 import com.zifang.z.lc.logic.context.ExpressionResolver;
 
@@ -307,7 +308,7 @@ public final class DefaultNodes {
     }
 
     private static String str(Object o) {
-        return o == null ? null : String.valueOf(o);
+        return StringUtil.toString(o);
     }
 
     /** 兼容旧调用入口 */

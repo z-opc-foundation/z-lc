@@ -1,5 +1,6 @@
 package com.zifang.z.lc.core.fieldtype;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.lc.common.dto.FieldDefDTO;
 
 import java.util.ArrayList;
@@ -125,7 +126,7 @@ public class DecimalTypeHandler extends AbstractFieldTypeHandler {
 
     @Override
     public String formatForExport(Object cellValue) {
-        return cellValue == null ? "" : String.valueOf(cellValue);
+        return StringUtil.parseStringOrDefault(cellValue, "");
     }
 
     @Override

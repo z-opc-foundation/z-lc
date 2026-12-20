@@ -1,5 +1,6 @@
 package com.zifang.z.lc.core.materialize.service;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.util.core.time.DateUtil;
 import com.zifang.util.json.JsonUtil;
 import com.zifang.z.lc.core.executor.entity.EntityEntity;
@@ -265,7 +266,7 @@ public class MaterializationService {
             }
             List<String> codes = new ArrayList<>();
             for (Object o : (List<?>) plain) {
-                codes.add(o == null ? null : String.valueOf(o));
+                codes.add(StringUtil.toString(o));
             }
             return codes;
         } catch (Exception e) {
