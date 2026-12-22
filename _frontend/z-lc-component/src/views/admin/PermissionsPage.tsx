@@ -336,7 +336,7 @@ export function PermissionsPage() {
         loading={loading}
         columns={columns}
         dataSource={filteredVisible}
-        pagination={{ pageSize: 20 }}
+        pagination={{ pageSize: 20, showSizeChanger: true}}
         locale={{
           emptyText:
             // 'ready' 只在「读成功且库里非空」时成立（读成功但零行是 'empty'，见 _scope.ts 的 ListState），

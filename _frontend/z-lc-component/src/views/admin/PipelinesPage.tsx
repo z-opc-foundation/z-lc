@@ -218,7 +218,7 @@ export function PipelinesPage() {
         loading={loading}
         columns={columns}
         dataSource={filteredRows}
-        pagination={{ pageSize: 20 }}
+        pagination={{ pageSize: 20, showSizeChanger: true}}
         locale={{ emptyText: listEmptyState(state, '流水线') }}
       />
 

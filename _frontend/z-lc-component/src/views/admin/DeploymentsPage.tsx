@@ -184,7 +184,7 @@ export function DeploymentsPage() {
         loading={loading}
         columns={columns}
         dataSource={filteredRows}
-        pagination={{ pageSize: 20 }}
+        pagination={{ pageSize: 20, showSizeChanger: true}}
         locale={{ emptyText: listEmptyState(state, '部署记录') }}
       />
 

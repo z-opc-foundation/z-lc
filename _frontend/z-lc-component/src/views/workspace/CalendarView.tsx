@@ -249,7 +249,7 @@ export function CalendarView({
 
         {total > pageSize && (
           <div style={{ marginTop: 12, textAlign: 'center' }}>
-            <Pagination current={page} pageSize={pageSize} total={total} onChange={setPage} showTotal={(t) => `共 ${t} 条`} />
+            <Pagination current={page} pageSize={pageSize} total={total} onChange={setPage} showTotal={(t) => `共 ${t} 条`}  showSizeChanger/>
           </div>
         )}
       </StateBlock>

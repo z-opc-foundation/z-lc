@@ -143,7 +143,7 @@ export function GalleryView({
               pageSize={pageSize}
               total={total}
               onChange={setPage}
-              showSizeChanger={false}
+              showSizeChanger={true}
               showTotal={(t) => `共 ${t} 条`}
             />
           </div>

@@ -448,7 +448,7 @@ export function ImportDialog({
             rowKey="line"
             columns={outcomeColumns}
             dataSource={outcomes}
-            pagination={{ pageSize: 10 }}
+            pagination={{ pageSize: 10, showSizeChanger: true}}
           />
         </Space>
       ) : null}
