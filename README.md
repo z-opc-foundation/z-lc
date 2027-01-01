@@ -99,7 +99,7 @@
 
 ```
 z-lc/
-├── pom.xml                # 根聚合 POM：挂 z-boot-parent:1.2.4，版本字面 1.0.0，常开 flatten(oss) 1.5.0
+├── pom.xml                # 根聚合 POM：挂 z-boot-parent:1.2.6，版本字面 1.0.0，常开 flatten(oss) 1.5.0
 ├── z-lc-common/           # 公共层：DTO / 枚举 / 38 支 utils / 域模型（258 main + 261 test java）
 ├── z-lc-sdk/              # SPI 框架：27 支接口 + 注解 + 抽象基类，纯 API 无业务实现（62 + 55）
 ├── z-lc-core/             # 引擎：CRUD / fieldtype / adapter / pipeline / event / materialize /
@@ -177,9 +177,9 @@ Maven reactor 里是 **13 个模块**（根 POM `<modules>` 实测：`z-lc-commo
 | 层级 | 技术 |
 |------|------|
 | 语言 / 编译 | Java 17（`source/target 8`，非 `--release`），UTF-8，`-parameters` |
-| 框架 | Spring Boot 2.7.18（`z-boot-parent:1.2.4` import 的 `spring-boot-dependencies:${spring-boot.version}`，其 `spring-boot.version` = 2.7.18） |
+| 框架 | Spring Boot 2.7.18（`z-boot-parent:1.2.6` import 的 `spring-boot-dependencies:${spring-boot.version}`，其 `spring-boot.version` = 2.7.18） |
 | 打包插件 | `spring-boot-maven-plugin` 本仓 `pluginManagement` 字面留 **2.7.12**（刻意分歧，动它等于换 fat jar loader） |
-| 兄弟仓版本权威 | 由 `z-boot-parent:1.2.4` 的 `<properties>` 下发（**不再是 fleet**）：`z-util.version` **1.0.19**（本仓根 DM 另把 `z-util-core` / `-parser-json` / `-dsl-kernel` 直钉 **1.2.4**，就近优先）、`z-llm.version` **0.1.7**（`z-llm-gateway-core`）、`z-script.version` **1.0.2**（`z-script-engine`） |
+| 兄弟仓版本权威 | 由 `z-boot-parent:1.2.6` 的 `<properties>` 下发（**不再是 fleet**）：`z-util.version` **1.0.19**（本仓根 DM 另把 `z-util-core` / `-parser-json` / `-dsl-kernel` 直钉 **1.2.4**，就近优先）、`z-llm.version` **0.1.7**（`z-llm-gateway-core`）、`z-script.version` **1.0.2**（`z-script-engine`） |
 | 数据源 | `z-boot-datasource-starter:1.1.0`（含 Druid；吃 parent 的 `${z-boot.version}` = 1.1.0。本仓不再直引 mybatis-plus）+ `spring-jdbc` |
 | 驱动 | MySQL 驱动 `com.mysql:mysql-connector-j:8.0.33`（根 DM 顶住地板的 8.4.0，并整条抄回 `protobuf-java` exclusion）；`dev`/测试用 H2 内存库 |
 | 其它受管 | `org.yaml:snakeyaml:2.0`（地板不供这一坐标，直钉顶住 CVE-2022-1471 那格）、`caffeine:2.9.3`、`okhttp`（地板 4.12.0） |
@@ -199,9 +199,9 @@ Maven reactor 里是 **13 个模块**（根 POM `<modules>` 实测：`z-lc-commo
 mvn clean install -DskipTests
 ```
 
-第三方与兄弟仓版本全由 `z-boot-parent:1.2.4` 供给（地板是它 import 的五条 BOM，兄弟仓版本是它的
+第三方与兄弟仓版本全由 `z-boot-parent:1.2.6` 供给（地板是它 import 的五条 BOM，兄弟仓版本是它的
 `<properties>`），模块 POM 里不该再有字面版本钉；构建报找不到 parent 时，
-先确认能解析到 `io.github.yuku123:z-boot-parent:1.2.4`（在 repo1，不在磁盘相对路径上）。
+先确认能解析到 `io.github.yuku123:z-boot-parent:1.2.6`（在 repo1，不在磁盘相对路径上）。
 
 ### 本地跑起来（不需要 MySQL、不需要 Docker）
 
@@ -300,7 +300,7 @@ cd z-lc-admin-ui && npm run check # tsc --noEmit + eslint --max-warnings 0 + vit
 
 如实说明跑不过/要注意的：
 
-- `mvn` 全量要能解析到 repo1 上的 `z-boot-parent:1.2.4` 与 fleet 点名的兄弟仓构件，离线且
+- `mvn` 全量要能解析到 repo1 上的 `z-boot-parent:1.2.6` 与 fleet 点名的兄弟仓构件，离线且
   `~/.m2` 不全时会红在建 pom 阶段而不是在建逻辑。
 - `_e2e/README.md` 里的分母读数（Java 4790 / 浏览器 285 / 接口 555 等）出自 **2026-09-27 那一窗**，
   本 README 没有重跑，只按 `_e2e` 自己的规矩当"上一窗账"读，别当当前绿灯。
