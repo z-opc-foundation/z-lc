@@ -350,7 +350,7 @@ _Maintained by the z-opc-foundation organization._
 - [`_doc/008_troubleshooting/`](_doc/008_troubleshooting/) — 踩坑与失败要点（DB schema 契约与已知坑）
 本项目文档统一收口在 `_doc/` 下，以下逐条按 `find _doc -mindepth 1` 的**真实存在**列出：
 
-- [`_doc/001_arch/`](_doc/001_arch/) — 架构文档，**目前 2 份**：
+- [`_doc/001_arch/`](_doc/001_arch/) — 架构文档（含 [`engine-study/`](_doc/001_arch/engine-study/) 低代码引擎调研与设计稿）：
   - [`00-overview.md`](_doc/001_arch/00-overview.md) — 项目总览：模块架构、核心功能、对外集成与上下游、
     技术特点、目录结构。现状以本文件为准。
   - [`01-module-structure.md`](_doc/001_arch/01-module-structure.md) — 2026-09-06 从
@@ -378,6 +378,7 @@ _Maintained by the z-opc-foundation organization._
 ---
 
 <!-- z-opc-foundation-sibling-registry:v1 -->
+
 ## 🔗 兄弟仓全景（z-opc-foundation 组织）
 
 本仓隶属于 [z-opc-foundation](https://github.com/orgs/z-opc-foundation/repositories) 组织——一人公司基座的全部自研件（现存 93 仓，含私有仓；口径 2026-12-30 实读 lead 兄弟仓清单）。
