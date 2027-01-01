@@ -12,7 +12,7 @@
     <artifactId>z-lc-vapi</artifactId>
     <packaging>jar</packaging>
     <name>z-lc :: vapi</name>
-    <description>z-lc vApi 脚本执行孵化模块——直桥 z-script ScriptEngine (EL/GROOVY/LUA/SQL/MOCK)</description>
+    <description>z-lc vApi 脚本执行孵化模块——直桥 z-script ScriptEngine (ZLANG/GROOVY/LUA/SQL/MOCK)</description>
 
     <dependencies>
         <!-- SPI 接口 (VapiScriptExecutor) 在 core, 零新增依赖原则下 core 保持纯净 -->
@@ -25,7 +25,7 @@
         <dependency>
             <groupId>io.github.yuku123</groupId>
             <artifactId>z-script-engine</artifactId>
-            <version>1.0.2</version>
+            <version>1.0.3</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>

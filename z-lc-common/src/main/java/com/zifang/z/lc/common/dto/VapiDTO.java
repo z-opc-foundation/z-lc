@@ -22,7 +22,7 @@ public class VapiDTO implements Serializable {
     private String method;
     /** 应用内相对路径, 如 order/submit */
     private String path;
-    /** 脚本 DSL 类型: EL/GROOVY/LUA/SQL/MOCK (z-script ScriptEngine 契约) */
+    /** 脚本 DSL 类型: ZLANG/GROOVY/LUA/SQL/MOCK (z-script ScriptEngine 契约) */
     private String dslType;
     /** 脚本源码 (孵化期直存; 出参 DTO 不脱敏——脚本本身即用户资产) */
     private String sourceCode;

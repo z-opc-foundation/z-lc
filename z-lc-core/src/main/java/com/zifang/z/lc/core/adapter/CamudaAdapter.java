@@ -5,8 +5,6 @@ import com.zifang.util.http.client.HttpExecutor;
 import com.zifang.util.json.JsonUtil;
 import com.zifang.util.json.exception.JsonTypeException;
 import com.zifang.util.json.model.JsonObject;
-import okhttp3.ConnectionPool;
-import okhttp3.OkHttpClient;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
@@ -96,21 +94,15 @@ public class CamudaAdapter implements Adapter {
      * {@code WorkflowTriggerContractTest#timeoutDoesNotPoisonTheNextFires}。
      * "等待必须有上限"这句要成立，上限必须落在持有 socket 的那一层，不只是落在调用方。
      * <p>
-     * 顺带两件事：连接不重复使用（挂死的那条 socket 不该留在池里等下一次被借走）、
-     * 不重试（预算之内重一次只是把用户的写入按得更久）。
+     * 传输层走 z-util-http 的 HttpExecutor（JDK HttpClient），连接/写/读预算压在一个数内，
+     * 挂死的请求到点即取消释放槽位，不把下一次发起拖住。
      */
     private static HttpExecutor newTransport(long budgetMs) {
-        OkHttpClient client = new OkHttpClient.Builder()
-                .connectTimeout(budgetMs, TimeUnit.MILLISECONDS)
-                .readTimeout(budgetMs, TimeUnit.MILLISECONDS)
-                .writeTimeout(budgetMs, TimeUnit.MILLISECONDS)
-                // callTimeout 才是"这一次调用总共多久"的上限：readTimeout 是"两次数据之间"，
-                // 对方每 10ms 挤一个字节就能把它一直续下去。
-                .callTimeout(budgetMs, TimeUnit.MILLISECONDS)
-                .connectionPool(new ConnectionPool(0, 1, TimeUnit.NANOSECONDS))
-                .retryOnConnectionFailure(false)
-                .build();
-        return new HttpExecutor(client);
+        // z-util-http 已切到 JDK HttpClient：request 级总超时由 readTimeout + writeTimeout 构成，
+        // 这里把预算按 4:1 分给读/写两段，总上限仍贴着 budgetMs（约等于旧 callTimeout）。
+        long writeMs = Math.max(1L, budgetMs / 5);
+        long readMs = Math.max(1L, budgetMs - writeMs);
+        return new HttpExecutor(budgetMs, readMs, writeMs, TimeUnit.MILLISECONDS);
     }
 
     @Value("${" + TIMEOUT_PROPERTY + ":" + DEFAULT_TIMEOUT_MS + "}")

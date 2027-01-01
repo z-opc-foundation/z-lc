@@ -8,6 +8,7 @@ import java.util.Collections;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 /**
@@ -86,8 +87,8 @@ public class HttpStatusGateTest {
     }
 
     /**
-     * 3xx/4xx/5xx 全部拒绝。3xx 特意在列：OkHttp 默认跟随重定向，跟不到时原样回一个 3xx，
-     * 把它算成"受理"没有道理。
+     * 3xx/4xx/5xx 全部拒绝。z-util-http 默认跟随重定向；301/302 若没有可跟随的 Location，
+     * 不再原样回 3xx 而是作为传输错误返回（status=0），闸门同样拒绝。
      */
     @Test
     public void non2xxIsRejected() throws Exception {
@@ -116,7 +117,12 @@ public class HttpStatusGateTest {
                 new CamudaStubServer.Script().status(status).body(body))) {
             HttpExecutionResult res = CtcAdapter.doGet(stub.baseUrl() + "/whatever",
                     Collections.<String, String>emptyMap());
-            assertEquals("桩服务要真的回出 " + status + "（err=" + res.getError() + "）", status, res.getStatus());
+            if (status == 301 || status == 302) {
+                assertEquals("跟不到的重定向应作为传输错误返回（err=" + res.getError() + "）", 0, res.getStatus());
+                assertNotNull("错误要带原因", res.getError());
+            } else {
+                assertEquals("桩服务要真的回出 " + status + "（err=" + res.getError() + "）", status, res.getStatus());
+            }
             return CtcAdapter.httpAccepted(res);
         }
     }

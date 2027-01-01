@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * z-script 桥实现 (V3): vApi 脚本经 z-script ScriptEngine 执行。
  * <p>
- * ScriptEngine 无状态可单例共享; GROOVY/EL 默认走沙箱（超时/黑白名单）,
+ * ScriptEngine 无状态可单例共享; GROOVY/ZLANG 默认走沙箱（超时/黑白名单）,
  * 与 z-script 平台行为一致。孵化期脚本内嵌 z_lc_vapi 注册表, 组临时 Script
  * 实体喂引擎; 未来接 z-script 注册表时本类替换为 scriptRef 版, 分发链不变。
  */

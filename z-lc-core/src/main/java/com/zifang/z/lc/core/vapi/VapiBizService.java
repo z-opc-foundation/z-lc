@@ -33,7 +33,7 @@ public class VapiBizService implements VapiService {
 
     /** z-script ScriptEngine 支持的 DSL 白名单 (API_BRIDGE 属转发形态, 孵化期不放开) */
     private static final List<String> ALLOWED_DSL = java.util.Arrays
-            .asList("EL", "GROOVY", "LUA", "SQL", "MOCK");
+            .asList("ZLANG", "GROOVY", "LUA", "SQL", "MOCK");
     private static final List<String> ALLOWED_METHOD = java.util.Arrays
             .asList("GET", "POST", "PUT", "DELETE");
 
@@ -185,7 +185,7 @@ public class VapiBizService implements VapiService {
     private String normalizeDsl(String raw) {
         String d = required(raw, "dslType required").trim().toUpperCase(Locale.ROOT);
         if (!ALLOWED_DSL.contains(d)) {
-            throw new IllegalArgumentException("不支持的 DSL 类型: " + d + " (支持 EL/GROOVY/LUA/SQL/MOCK)");
+            throw new IllegalArgumentException("不支持的 DSL 类型: " + d + " (支持 ZLANG/GROOVY/LUA/SQL/MOCK)");
         }
         return d;
     }

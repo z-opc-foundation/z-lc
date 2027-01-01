@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 数据集执行器: DatasetSchema (契约) → 内存 Table → QueryResult。
  * <p>
- * 执行序: 主源读取 → 依序多源 hash join → (计算字段 M2: 接 z-util-expr 字符串解析,
+ * 执行序: 主源读取 → 依序多源 hash join → (计算字段 M2: 接 z-util-expr-zlang 字符串解析,
  * 解析结果必须经白名单校验, 禁止动态执行任意代码) → 过滤。
  * <p>
  * 源解析经 TableSourceResolver 注入 (依赖倒置, dataset 不感知 datasource 模块)。
@@ -55,7 +55,7 @@ public class DatasetExecutor {
         List<ComputedField> computed = schema.getComputedFields();
         if (computed != null && !computed.isEmpty()) {
             // 白名单受限求值: ExprParser 只生成结构化 Expr 对象树 (列/字面量/运算符),
-            // 无函数调用面, 求值走 Expr.eval; 复杂表达式 (函数/日期) 由 z-util-expr 接入 (M2+)
+            // 无函数调用面, 求值走 Expr.eval; 复杂表达式 (函数/日期) 由 z-util-expr-zlang 接入 (M2+)
             for (ComputedField cf : computed) {
                 if (cf.getName() == null || cf.getExpr() == null) {
                     throw new IllegalArgumentException("computedField requires name and expr");

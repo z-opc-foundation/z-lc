@@ -5,10 +5,9 @@ import com.zifang.z.lc.report.common.schema.DatasetSchema;
 import com.zifang.z.lc.report.common.schema.JoinDef;
 import com.zifang.z.lc.report.common.schema.QueryResult;
 import com.zifang.z.lc.report.common.schema.WidgetFilter;
-// 2026-10-04: 原 com.zifang.util.cache.* —— z-util/pom.xml:141「z-util-cache 已合并到
-// z-util-pattern 子模块下 (2026-10-02)」, 老包随之消失, 改指合并后的新包。
-import com.zifang.util.core.pattern.cache.Cache;
-import com.zifang.util.core.pattern.cache.CacheBuilder;
+// z-util 1.2.23 起 pattern 重复类从 core 清理，缓存接口归口 z-util-pattern-cache。
+import com.zifang.util.pattern.cache.Cache;
+import com.zifang.util.pattern.cache.CacheBuilder;
 
 import java.time.Duration;
 import java.util.List;

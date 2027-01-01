@@ -22,12 +22,12 @@ import type { VapiDTO } from '@/api/vapi';
 /**
  * 接口脚本 (V3 接口/脚本域, lead 013 §四): vApi 注册表管理 + 在线调试。
  * 注册 app+method+path+DSL 脚本 → 分发 POST /api/lc/vapi/invoke/{app}/{path}
- * → z-script ScriptEngine 执行 (GROOVY/EL 带沙箱)。页面部件经 events.onClick
+ * → z-script ScriptEngine 执行 (GROOVY/ZLANG 带沙箱)。页面部件经 events.onClick
  * 绑定这里注册的路径, 完成"页面 ↔ 接口"闭环。
  */
 
 const DSL_TYPES = [
-  { value: 'EL', label: 'EL (SpEL 表达式)' },
+  { value: 'ZLANG', label: 'ZLANG (ZLang 表达式)' },
   { value: 'GROOVY', label: 'Groovy (沙箱)' },
   { value: 'LUA', label: 'Lua' },
   { value: 'SQL', label: 'SQL' },
@@ -37,7 +37,7 @@ const DSL_TYPES = [
 const METHODS = ['GET', 'POST', 'PUT', 'DELETE'];
 
 const DSL_SAMPLE: Record<string, string> = {
-  EL: "'Hello, ' + #name + '!'",
+  ZLANG: "'Hello, ' + #name + '!'",
   GROOVY: "return 'sum=' + ((a as int) + (b as int));",
   LUA: "return 'lua ok'",
   SQL: "select 1",
@@ -186,7 +186,7 @@ function VapiEditModal({ open, appCode, editing, onClose, onSaved }: {
   onSaved: () => void;
 }) {
   const [formInst] = Form.useForm();
-  const [dsl, setDsl] = useState('EL');
+  const [dsl, setDsl] = useState('ZLANG');
 
   useEffect(() => {
     if (open) {
@@ -201,8 +201,8 @@ function VapiEditModal({ open, appCode, editing, onClose, onSaved }: {
           description: editing.description,
         });
       } else {
-        setDsl('EL');
-        formInst.setFieldsValue({ method: 'POST', path: '', dslType: 'EL', sourceCode: DSL_SAMPLE.EL });
+        setDsl('ZLANG');
+        formInst.setFieldsValue({ method: 'POST', path: '', dslType: 'ZLANG', sourceCode: DSL_SAMPLE.ZLANG });
       }
     }
   }, [open, editing, formInst]);
@@ -222,10 +222,10 @@ function VapiEditModal({ open, appCode, editing, onClose, onSaved }: {
     <Modal title={editing ? `编辑接口: ${editing.vapiCode ?? editing.path}` : '注册虚拟接口'}
       open={open} onOk={save} onCancel={onClose} width={720} destroyOnClose>
       <Alert type="info" showIcon style={{ marginBottom: 12 }}
-        message="脚本参数经 params 透传 (query+body 合并); EL 用 #name 取值, Groovy 用 a/b 直接引用" />
+        message="脚本参数经 params 透传 (query+body 合并); ZLANG 用 #name 取值, Groovy 用 a/b 直接引用" />
       <Form form={formInst} layout="vertical">
         <Space size={12} wrap>
-          <Form.Item name="vapiCode" label="接口标识"><Input placeholder="如 hello-el" style={{ width: 160 }} /></Form.Item>
+          <Form.Item name="vapiCode" label="接口标识"><Input placeholder="如 hello-zlang" style={{ width: 160 }} /></Form.Item>
           <Form.Item name="method" label="HTTP 方法" rules={[{ required: true }]}>
             <Select style={{ width: 100 }} options={METHODS.map((m) => ({ value: m, label: m }))} />
           </Form.Item>

@@ -33,7 +33,7 @@ public class VapiEntity {
     /** 应用内相对路径, 归一化存储: 无首尾斜杠 */
     @BizField(name = "path", type = BizField.FieldType.STRING)
     private String path;
-    /** z-script ScriptEngine DSL: EL/GROOVY/LUA/SQL/MOCK */
+    /** z-script ScriptEngine DSL: ZLANG/GROOVY/LUA/SQL/MOCK */
     @BizField(name = "dslType", type = BizField.FieldType.STRING)
     private String dslType;
     /** 脚本源码 (孵化期直存; 未来接 z-script 注册表时改为 scriptRef) */

@@ -6,7 +6,7 @@ import com.zifang.util.core.io.IOUtil;
 import com.zifang.util.core.io.file.FileContentUtil;
 import com.zifang.util.core.io.file.FileDirUtil;
 import com.zifang.util.core.lang.CollectionUtil;
-import com.zifang.util.core.lang.Retry;
+import com.zifang.util.core.resilience.Retry;
 import com.zifang.util.core.lang.StringUtil;
 import com.zifang.util.core.lang.concurrency.KeyAffinityExecutor;
 import com.zifang.util.core.lang.concurrency.MdcThreadPoolExecutor;
@@ -313,11 +313,11 @@ class ZLcUtilDedupEquivalenceTest {
         assertThat(RsaUtil.decryptDataWithPriKey(
                 RsaUtil.encryptedDataWithPubKey(longPayload, fpub), fpri)).isEqualTo(longPayload);
 
-        // 密钥长度：z-util 只有 genKeyPair() 写死 1024, 本地按入参给
+        // 密钥长度：z-util genKeyPair() 默认 2048, 本地按入参给
         assertThat(((RSAPublicKey) ZLcRSAUtil.initKey(2048).get("RSAPublicKey"))
                 .getModulus().bitLength()).isEqualTo(2048);
         assertThat(((RSAPublicKey) utilKeys.get("RSAPublicKey")).getModulus().bitLength())
-                .isEqualTo(1024);
+                .isEqualTo(2048);
     }
 
     /**
@@ -443,14 +443,12 @@ class ZLcUtilDedupEquivalenceTest {
 
         final int[] uHits = {0};
         assertThat(Retry.builder().maxAttempts(3).backoff(new Retry.FixedBackoff(1L)).build()
-                .execute(new Retry.ThrowingSupplier<String>() {
-                    public String get() {
-                        uHits[0]++;
-                        if (uHits[0] < 3) {
-                            throw new IllegalStateException("x");
-                        }
-                        return "ok";
+                .execute(() -> {
+                    uHits[0]++;
+                    if (uHits[0] < 3) {
+                        throw new IllegalStateException("x");
                     }
+                    return "ok";
                 })).isEqualTo("ok");
         assertThat(uHits[0]).isEqualTo(3);
 
@@ -473,11 +471,9 @@ class ZLcUtilDedupEquivalenceTest {
             public void call() throws Exception {
                 Retry.builder().maxAttempts(2).backoff(new Retry.FixedBackoff(1L))
                         .retryOn(IllegalStateException.class).build()
-                        .execute(new Retry.ThrowingSupplier<String>() {
-                            public String get() {
-                                utilWrapped[0]++;
-                                throw new RuntimeException(new IllegalStateException("wrapped"));
-                            }
+                        .execute(() -> {
+                            utilWrapped[0]++;
+                            throw new RuntimeException(new IllegalStateException("wrapped"));
                         });
             }
         }).isInstanceOf(RuntimeException.class);

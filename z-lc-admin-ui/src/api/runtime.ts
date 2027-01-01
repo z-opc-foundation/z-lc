@@ -256,7 +256,7 @@ export function aggregateRecords(
 
 /**
  * `POST /runtime/shape` 的入参：聚合口径 + 一段对象整形程序。
- * `shape` 是原样交给后端 z-util-expr-obj 执行的 JSON（步骤数组或对象），前端不解释它。
+ * `shape` 是原样交给后端 z-util-expr-zlang（ZShapeEngine）执行的 JSON（步骤数组或对象），前端不解释它。
  */
 export interface ShapeRequest extends AggregateRequest {
   shape: unknown;

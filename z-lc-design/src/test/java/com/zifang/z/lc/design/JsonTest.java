@@ -80,13 +80,9 @@ public class JsonTest {
     }
 
     @Test
-    public void stoShouldThrowIfClassHasNoDefaultConstructor() {
-        try {
-            Json.sto("{}", NoDefaultCtor.class);
-            fail("Expected RuntimeException");
-        } catch (RuntimeException expected) {
-            // ok - cannot instantiate without default constructor
-        }
+    public void stoShouldBindClassWithoutDefaultConstructor() {
+        NoDefaultCtor obj = Json.sto("{}", NoDefaultCtor.class);
+        assertNotNull("无参构造器缺失时走带参构造器绑定，仍返回非空实例", obj);
     }
 
     // --- Test helpers ---

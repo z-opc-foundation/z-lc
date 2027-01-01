@@ -20,7 +20,7 @@ import java.util.Map;
 /**
  * 渲染服务: QueryResult (明细) → 聚合/组织 → echarts option (或渲染器约定结构)。
  * <p>
- * builder 按 ChartType 注册, M1 内置五件套 + RAW (对象整形语言产出的任意结构);
+ * builder 按 ChartType 注册, M1 内置五件套 + RAW (ZLang 形状语言产出的任意结构);
  * 扩展图表新增 builder 即可。
  */
 public class EChartsRenderService {

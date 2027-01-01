@@ -86,7 +86,7 @@ find z-lc -path "*/src/main/*" -name "*.java" | grep -i -E "util|utils|helper|co
 ### 仓内重复专项
 
 - ZLcTaskExecutionUtil ×2（aspect/utils）：已在 A 组保留, 极性相反, 不合一。
-- QlExpressionUtil ×2（common SpEL 版 / sdk 极简自研）：保留 D 组, 语义差异真实, **仓内合一不是本轮目标**, 待 SpEL 迁出或 expr-el 路线决策后再议。
+- QlExpressionUtil ×2（common SpEL 版 / sdk 极简自研）：保留 D 组, 语义差异真实, **仓内合一不是本轮目标**, 待 SpEL 迁出或 ZLang 表达式模式接管后再议。
 
 ## 缺口清单（z-util 侧, 不阻塞本轮）
 

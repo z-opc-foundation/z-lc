@@ -3,8 +3,8 @@ import type { HttpMethod } from './client';
 
 /* ------------------------------------------------------------------ */
 /* 接口/脚本域（V3，2026-10-27）— /api/lc/vapi                           */
-/* vApi 注册表: app+method+path 唯一, 实现即脚本 (EL/GROOVY/LUA/SQL/MOCK, */
-/* 经 z-script ScriptEngine 执行, GROOVY/EL 带沙箱)。分发 POST /invoke。  */
+/* vApi 注册表: app+method+path 唯一, 实现即脚本 (ZLANG/GROOVY/LUA/SQL/MOCK, */
+/* 经 z-script ScriptEngine 执行, GROOVY/ZLANG 带沙箱)。分发 POST /invoke。  */
 /* ------------------------------------------------------------------ */
 
 export interface VapiDTO {

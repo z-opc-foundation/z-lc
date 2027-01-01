@@ -1,6 +1,6 @@
 package com.zifang.z.lc.core.datasource.mysql;
 
-import com.alibaba.druid.pool.DruidDataSource;
+import com.zifang.util.db.pool.ZPoolDataSource;
 import com.zifang.util.core.lang.exception.BusinessException;
 import com.zifang.z.lc.common.dto.datasource.DatasourceSaveDTO;
 import com.zifang.z.lc.common.dto.datasource.DataSourceDO;
@@ -95,7 +95,7 @@ public class DataModelConvertMysqlSqlStrategyH2Test {
         DataSource second = strategy.fetchDataSource(definition("lc", URL));
 
         assertSame(first, second);
-        assertTrue("连接池统一由 z-util-jdbc 建 Druid", first instanceof DruidDataSource);
+        assertTrue("连接池统一由 z-util-jdbc 建 ZPoolDataSource", first instanceof ZPoolDataSource);
     }
 
     @Test
@@ -104,7 +104,7 @@ public class DataModelConvertMysqlSqlStrategyH2Test {
         DataSource second = strategy.fetchDataSource(definition("lc", OTHER_URL));
 
         assertNotSame(first, second);
-        assertTrue("换绑后旧池必须关闭, 不能泄漏", ((DruidDataSource) first).isClosed());
+        assertTrue("换绑后旧池必须关闭, 不能泄漏", ((ZPoolDataSource) first).isClosed());
     }
 
     @Test
@@ -121,7 +121,7 @@ public class DataModelConvertMysqlSqlStrategyH2Test {
 
     @Test
     public void closeReleasesEveryPool() {
-        DruidDataSource pool = (DruidDataSource) strategy.fetchDataSource(definition("lc", URL));
+        ZPoolDataSource pool = (ZPoolDataSource) strategy.fetchDataSource(definition("lc", URL));
         strategy.close();
         assertTrue(pool.isClosed());
     }

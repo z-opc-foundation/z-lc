@@ -1,6 +1,6 @@
 package com.zifang.z.lc.report.web;
 
-import com.zifang.util.expr.obj.ObjException;
+import com.zifang.util.zlang.shape.ZShapeException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,8 +15,8 @@ import java.util.Map;
 @RestControllerAdvice
 public class ApiErrorAdvice {
 
-    // ObjException 是调用方传来的 shape 程序不合法, 属于请求问题, 不该记成服务端错误
-    @ExceptionHandler({IllegalArgumentException.class, ObjException.class})
+    // ZShapeException 是调用方传来的 shape 程序不合法, 属于请求问题, 不该记成服务端错误
+    @ExceptionHandler({IllegalArgumentException.class, ZShapeException.class})
     public ResponseEntity<Map<String, Object>> badRequest(RuntimeException e) {
         return body(HttpStatus.BAD_REQUEST, e.getMessage());
     }

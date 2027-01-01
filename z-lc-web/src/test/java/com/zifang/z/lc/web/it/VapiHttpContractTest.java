@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * V3 接口/脚本域 HTTP 契约集成测试 (lead 013 §四):
  * vApi 注册 CRUD + 通用分发全链路 (真实 z-script ScriptEngine 经 z-lc-vapi 孵化模块装配)。
  * <p>
- * 覆盖: EL/GROOVY 执行、参数透传 (query+body)、未注册 404、执行失败 500、
+ * 覆盖: ZLANG/GROOVY 执行、参数透传 (query+body)、未注册 404、执行失败 500、
  * 非法 DSL/path 400、重复注册 400、停用后 404。
  */
 @SpringBootTest(classes = LcTestApplication.class)
@@ -56,13 +56,13 @@ class VapiHttpContractTest {
     @Test
     @Order(1)
     void create_update_flow() throws Exception {
-        // EL: 拼接参数
+        // ZLANG: 拼接参数
         mockMvc.perform(post("/api/lc/vapi/create").contentType(MediaType.APPLICATION_JSON)
-                        .content(vapiBody("hello-el", "POST", "order/greet", "EL",
+                        .content(vapiBody("hello-zlang", "POST", "order/greet", "ZLANG",
                                 "'Hello, ' + #name + '!'")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.path").value("order/greet"))
-                .andExpect(jsonPath("$.data.dslType").value("EL"));
+                .andExpect(jsonPath("$.data.dslType").value("ZLANG"));
 
         // GROOVY: 沙箱执行算术
         mockMvc.perform(post("/api/lc/vapi/create").contentType(MediaType.APPLICATION_JSON)
@@ -72,7 +72,7 @@ class VapiHttpContractTest {
 
         // 重复注册 (同 method+path) → 400
         mockMvc.perform(post("/api/lc/vapi/create").contentType(MediaType.APPLICATION_JSON)
-                        .content(vapiBody("dup", "POST", "order/greet", "EL", "1")))
+                        .content(vapiBody("dup", "POST", "order/greet", "ZLANG", "1")))
                 .andExpect(status().isBadRequest());
 
         // 非法 DSL → 400
@@ -82,7 +82,7 @@ class VapiHttpContractTest {
 
         // 非法 path 字符 → 400
         mockMvc.perform(post("/api/lc/vapi/create").contentType(MediaType.APPLICATION_JSON)
-                        .content(vapiBody("bad-path", "POST", "x/y?z", "EL", "1")))
+                        .content(vapiBody("bad-path", "POST", "x/y?z", "ZLANG", "1")))
                 .andExpect(status().isBadRequest());
 
         // 更新: 停用 math/sum
@@ -99,7 +99,7 @@ class VapiHttpContractTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{\"name\":\"CEO\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.data").value("Hello, CEO!"))
-                .andExpect(jsonPath("$.data.dslType").value("EL"));
+                .andExpect(jsonPath("$.data.dslType").value("ZLANG"));
 
         // query 参数同样透传
         mockMvc.perform(post("/api/lc/vapi/invoke/demo/order/greet?name=OPC")
@@ -124,9 +124,9 @@ class VapiHttpContractTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isNotFound());
 
-        // 执行失败 (EL 引用不存在属性抛错) → 500 带原因
+        // 执行失败 (ZLANG 引用不存在属性抛错) → 500 带原因
         mockMvc.perform(post("/api/lc/vapi/create").contentType(MediaType.APPLICATION_JSON)
-                        .content(vapiBody("boom", "POST", "boom/x", "EL", "#missing.deep")))
+                        .content(vapiBody("boom", "POST", "boom/x", "ZLANG", "#missing.deep")))
                 .andExpect(status().isOk());
         mockMvc.perform(post("/api/lc/vapi/invoke/demo/boom/x")
                         .contentType(MediaType.APPLICATION_JSON).content("{}"))

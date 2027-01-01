@@ -113,7 +113,7 @@
              与 z-lc-admin 一同排除在 central 发布面之外；z-dms 上架后随坐标转正。 -->
         <module>z-lc-datasource</module>
         <!-- z-lc-vapi: 接口/脚本域 V3 孵化 (2026-10-27, lead 013 §四)——vApi 注册表直桥
-             z-script ScriptEngine。孵化期脚本内嵌注册表; 依赖 z-script-engine:1.0.2
+             z-script ScriptEngine。孵化期脚本内嵌注册表; 依赖 z-script-engine:1.0.3
              未确认 Central 上架, 本模块与 z-lc-admin 一同排除发布面。 -->
         <module>z-lc-vapi</module>
         <!-- z-lc-admin: standalone 启动入口, 端到端验证用 (dev profile 走 H2, 零外部依赖).
@@ -133,10 +133,10 @@
            键与那块一起删 ⇒ 迁后 preflight 悬空 0 格。父链供的 3.11.0 与迁移前字面量同值，
            唯一新增口径是 -parameters（MethodParameters 属性会变，class major 仍是 52，已逐根比过）。
          · util.version=1.0.13 —— 判"供不供"按坐标不按键名（README 步骤 3）：fleet 按坐标管着
-           io.github.yuku123:z-util-core / -jdbc / -http / -parser-json / -expr-obj 等 18 格，
+           io.github.yuku123:z-util-core / -jdbc / -http / -parser-json 等 18 格，
            面值全是 1.0.13（现读 z-boot-fleet-1.0.0.pom），与基线 tree 逐字相同 ⇒ 键与 4 处
            `<version>${util.version}</version>`（z-lc-common / -sdk / -design 的 z-util-core
-           三处 + 本 DM 里 z-util-expr-obj 一条）一起删，零漂移。 -->
+           三处）一起删，零漂移；后因 EL/OBJ 收口，z-util 抬到 1.2.23 并显式管理 z-util-expr-zlang/expr-sql。 -->
 
     <dependencyManagement>
         <dependencies>
@@ -150,17 +150,122 @@
             <dependency>
                 <groupId>io.github.yuku123</groupId>
                 <artifactId>z-util-core</artifactId>
-                <version>1.2.19</version>
+                <version>1.2.23</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
                 <artifactId>z-util-parser-json</artifactId>
-                <version>1.2.19</version>
+                <version>1.2.23</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
                 <artifactId>z-util-dsl-kernel</artifactId>
-                <version>1.2.19</version>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-expr-zlang</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-expr-sql</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-jdbc</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-http</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-http-core</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-http-proxy</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-http-server</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-aop</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-bc</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-expr-groovy</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-expr-lua</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-expr-js</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-flow</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-cron</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-pattern-cache</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-pattern-register</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-pattern-composite</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-pattern-factory</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-util-pattern-pool</artifactId>
+                <version>1.2.23</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-script-core</artifactId>
+                <version>1.0.3</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.yuku123</groupId>
+                <artifactId>z-script-engine</artifactId>
+                <version>1.0.3</version>
             </dependency>
             <!-- 自家 7 个 reactor 坐标钉 ${project.version}（z-boot README「消费模型」步骤 4 /
                  验收判据 2）。这条不是装饰：继承来的 DM 会改写**传递依赖**的版本，仓外只要有一格
@@ -349,9 +454,8 @@
                     z-boot-dependencies-1.0.19.pom:295-296），与迁移前逐字同值 ⇒ 删条目，并把
                     z-lc-design / z-lc-web 两处字面 <version>4.1.0</version>（trap 3）一起删，
                     两侧 tree 都是 4.1.0（同 z-meta/pom.xml:202-205）。
-                 5) io.github.yuku123:z-util-expr-obj:${util.version} 的直接条目：fleet 按同一坐标供
-                    1.0.13，与 ${util.version} 面值同值 ⇒ 键与条目一起删，改由 fleet 下发
-                    （基线树 io.github.yuku123:z-util-expr-obj:jar:1.0.13，迁后一样）。
+                 5) z-util-expr-* 收口：EL/OBJ 模块已删除，形状引擎并入 z-util-expr-zlang；
+                    本仓显式 DM 钉 z-util-expr-zlang / z-util-expr-sql 1.2.23，不再由 fleet 下发旧坐标。
                  6) 三个数据源依赖统一走 z-boot-datasource-starter（这句原注释保留原意：
                     依赖口径没变，只是 starter 的版本改由 parent 下发）。 -->
             <dependency>

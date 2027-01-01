@@ -237,7 +237,7 @@ public class RuntimeCrudController {
      * <p>
      * 存在的理由是"二维不够表达一个视图": 树形视图要 parent/children, 分组小计要 region/lines/total,
      * 透视表要行转列。这些形状属于视图, 不属于实体, 所以既不该建表也不该在前端拼。
-     * shape 就是一段 JSON 程序, 由 z-util-expr-obj 执行; 引擎报的语义错误 (未知步骤/槽位取不到)
+     * shape 就是一段 JSON 程序, 由 z-util-expr-zlang 执行; 引擎报的语义错误 (未知步骤/槽位取不到)
      * 一律 400 原样带回, 不能兜底成空结构骗过配置的人。
      *
      * @param entityCode 实体编码
@@ -245,7 +245,7 @@ public class RuntimeCrudController {
      * @return 整形产出的任意结构 (对象/数组/标量)
      */
     @PostMapping("/shape")
-    @BizApi(summary = "分组聚合并整形为任意结构: 库出原始行 → 聚合出二维分组结果 → 对象语言抬成高维文档", description = "分组聚合并整形为任意结构: 库出原始行 → 聚合出二维分组结果 → 对象语言抬成高维文档. 存在的理由是\"二维不够表达一个视图\": 树形视图要 parent/children, 分组小计要 region/lines/total, 透视表要行转列。这些形状属于视图, 不属于实体, 所以既不该建表也不该在前端拼。 shape 就是一段 JSON 程序, 由 z-util-expr-obj 执行; 引擎报的语义错误 (未知步骤/槽位取不到) 一律 400 原样带回, 不能兜底成空结构骗过配置的人。", tags = { "z-lc" })
+    @BizApi(summary = "分组聚合并整形为任意结构: 库出原始行 → 聚合出二维分组结果 → 对象语言抬成高维文档", description = "分组聚合并整形为任意结构: 库出原始行 → 聚合出二维分组结果 → 对象语言抬成高维文档. 存在的理由是\"二维不够表达一个视图\": 树形视图要 parent/children, 分组小计要 region/lines/total, 透视表要行转列。这些形状属于视图, 不属于实体, 所以既不该建表也不该在前端拼。 shape 就是一段 JSON 程序, 由 z-util-expr-zlang 执行; 引擎报的语义错误 (未知步骤/槽位取不到) 一律 400 原样带回, 不能兜底成空结构骗过配置的人。", tags = { "z-lc" })
     public Result<Object> shape(@RequestParam @BizParam(name = "entityCode", type = BizField.FieldType.STRING, description = "实体编码", position = BizParam.Position.QUERY) String entityCode,
                                 @RequestParam(required = false)
                                 @BizParam(name = "appCode", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String appCode,
@@ -266,8 +266,8 @@ public class RuntimeCrudController {
         EntityDefDTO def = resolveEntity(effectiveApp, entityCode, effectiveTenant);
         try {
             java.util.List<Map<String, Object>> rows = crudExecutor.aggregate(def, body);
-            return Result.success(new com.zifang.util.expr.obj.ObjEngine().shape(body.getShape(), rows));
-        } catch (IllegalArgumentException | com.zifang.util.expr.obj.ObjException ex) {
+            return Result.success(new com.zifang.util.zlang.shape.ZShapeEngine().shape(body.getShape(), rows));
+        } catch (IllegalArgumentException | com.zifang.util.zlang.shape.ZShapeException ex) {
             // 分组字段不在白名单 / 整形程序写错: 都是请求问题, 报 400 说清楚, 不返回一份空结构
             return Result.<Object>fail(ex.getMessage()).code(400);
         }

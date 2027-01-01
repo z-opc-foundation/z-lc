@@ -216,7 +216,7 @@ engine.runLogicFlow → Generator 执行器 → 节点 logic() → setState（me
 
 - **核心引擎 6 件套**：`common`（DTO/枚举）/ `sdk`（27 支业务 SPI）/ `core`（动态 SQL CRUD、17 fieldtype、pipeline、event、undo、permission、workflow、ai、**page V2**、**vapi V3**）/ `design`（注解 + Collector + 演示 Controller）/ `web`（19 Controller）/ `admin`（启动入口）
 - **报表域 7 件套**：`report-common`（ViewSchema 契约）/ `report-datasource` / `report-dataset`（内存列式引擎：join/groupby/表达式）/ `report-render`（WidgetSpec→echarts option）/ `report-book`（发布快照）/ `report-ai`（NL2Report）/ `report-web`
-- **孵化 2 个**：`datasource`（DMS 数据源）/ `vapi`（虚拟接口，桥 z-script，支持 EL/GROOVY/LUA/SQL/MOCK + 沙箱）
+- **孵化 2 个**：`datasource`（DMS 数据源）/ `vapi`（虚拟接口，桥 z-script，支持 ZLANG/GROOVY/LUA/SQL/MOCK + 沙箱）
 
 ### 3.2 三套前端（React，无 Vue）
 
