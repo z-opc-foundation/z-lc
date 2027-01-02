@@ -15,7 +15,7 @@
     <name>z-lc :: report-datasource</name>
     <description>
         数据源板块接入层: ReportDataSource SPI (MEMORY 已实现,
-        JDBC/CSV/HTTP 随 M1.5 接入, 底座 z-util-jdbc / z-util-parser / z-util-http)。
+        JDBC/CSV/HTTP 随 M1.5 接入, 底座 z-util-db / z-util-parser / z-util-http)。
         多数据源 SPI: 接入/注册/读取
     </description>
 
@@ -45,12 +45,12 @@
         </dependency>
         <!-- 数据源注册/方言/动态查询 (JdbcReportDataSource) + 内存 SQL 引擎 (InMemoryReportDataSource)。
              版本由父链的 fleet 下发（z-util.version 键已删）；这条 exclusion 是**实现选择**不是版本，
-             原先挂在仓根 DM 的 z-util-jdbc 条目上，那条 DM 条目随键一起删了，于是搬到这里
+             原先挂在仓根 DM 的 z-util-db 条目上，那条 DM 条目随键一起删了，于是搬到这里
              （z-kb 同一写法）。排掉的是 z-util-core 传递的 SLF4J 2.x 桥，运行栈统一用
              z-boot-web-starter 的 log4j2 + log4j-slf4j-impl（SLF4J 1.x 桥）。 -->
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-util-jdbc</artifactId>
+            <artifactId>z-util-db</artifactId>
             <exclusions>
                 <exclusion>
                     <groupId>org.apache.logging.log4j</groupId>

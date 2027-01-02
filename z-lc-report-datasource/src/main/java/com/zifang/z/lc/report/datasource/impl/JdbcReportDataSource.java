@@ -21,9 +21,9 @@ import java.util.function.Supplier;
 import com.zifang.util.core.lang.StringUtil;
 
 /**
- * JDBC 数据源：连接池、方言与取数全部委托 z-util-jdbc，本类只做报表侧的适配。
+ * JDBC 数据源：连接池、方言与取数全部委托 z-util-db，本类只做报表侧的适配。
  * <p>
- * z-util-jdbc 负责的部分：Druid 建池与保活、注册前探活、按方言拼 URL 与引用标识符、
+ * z-util-db 负责的部分：Druid 建池与保活、注册前探活、按方言拼 URL 与引用标识符、
  * 表/列元数据读取、行数上限。因此 MySQL / PostgreSQL / H2 走同一条代码路径。
  * <p>
  * properties (对齐 z-boot 的 z.base.db.* 约定)：
@@ -76,7 +76,7 @@ public class JdbcReportDataSource implements ReportDataSource, AutoCloseable {
     /**
      * 外部池构造器：连接池由外部目录（z-dms 桥接）建好递进来，本类只做报表侧适配。
      * <p>
-     * 与自建池构造器的差异：不注册 z-util-jdbc 池、不碰任何连接参数（properties 里
+     * 与自建池构造器的差异：不注册 z-util-db 池、不碰任何连接参数（properties 里
      * 只允许 {@code max-rows} 这类调参，凭据永不经过）；{@link #close()} 不关外部池
      * （生命周期归目录侧）。方言首次使用时从连接元数据识别（DynamicQuery 语义）。
      */
@@ -94,7 +94,7 @@ public class JdbcReportDataSource implements ReportDataSource, AutoCloseable {
                 .maxRows(Integer.parseInt(p.getOrDefault(PROP_MAX_ROWS, String.valueOf(DEFAULT_MAX_ROWS))));
     }
 
-    /** 报表侧属性 → z-util-jdbc 数据源定义 */
+    /** 报表侧属性 → z-util-db 数据源定义 */
     private DataSourceDTO toDefinition(String code, Map<String, String> p) {
         DataSourceDTO dto = new DataSourceDTO();
         dto.setDatasourceCode(code);

@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class EndToEndFlowTest {
 
-    // 排除 Spring/Druid 数据源自动配置: JDBC 源的池由 z-util-jdbc DataSourceRegistry 自建自管,
+    // 排除 Spring/Druid 数据源自动配置: JDBC 源的池由 z-util-db DataSourceRegistry 自建自管,
     // classpath 上有 druid+mysql 时不应激活任何容器级数据源
     @SpringBootApplication(scanBasePackages = "com.zifang.z.lc.report",
             exclude = {org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration.class,

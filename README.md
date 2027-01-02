@@ -29,7 +29,7 @@
 
 ### ⚠ 关于"本仓必须用 JDK 17 编译"这一条：实测**不成立**
 
-组织里确实有仓（例如 z-webide 用 `String.repeat`、z-util-jdbc 的某些测试）需要 JDK ≥ 11/17 才能编过。
+组织里确实有仓（例如 z-webide 用 `String.repeat`、z-util-db 的某些测试）需要 JDK ≥ 11/17 才能编过。
 本仓逐条查过，**结论是 Java 8 口径真实可用，没有任何 JDK 17 硬要求**，证据：
 
 - 14 份 POM（根 + 13 模块）里 `<release>`、`maven-enforcer-plugin`、`requireJavaVersion`、

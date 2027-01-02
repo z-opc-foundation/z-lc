@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicLong;
  *   <li>{@link #fetchTableColumnInfo} — 扫列</li>
  * </ul>
  *
- * <p>建池、驱动选择与探活全部交给 z-util-jdbc 的 {@link DataSourceRegistry}：
+ * <p>建池、驱动选择与探活全部交给 z-util-db 的 {@link DataSourceRegistry}：
  * {@code DataSourceDO.jdbcUrl} 整串接入，方言由 URL 识别（MySQL / PostgreSQL / H2 一套代码），
  * 探活通过才发布，池按 code 复用并在换绑、注销时关闭.
  *

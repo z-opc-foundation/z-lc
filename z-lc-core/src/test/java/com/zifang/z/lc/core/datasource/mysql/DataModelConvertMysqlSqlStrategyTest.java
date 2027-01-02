@@ -73,7 +73,7 @@ public class DataModelConvertMysqlSqlStrategyTest {
     @Test
     public void unreachableAddressFailsLoudInsteadOfReturningNull() {
         // 迁移前：反射建 Hikari 池，连不上也返回一个"看起来能用"的池（或 null）
-        // 迁移后：z-util-jdbc 探活不过就不发布，直接抛 BusinessException
+        // 迁移后：z-util-db 探活不过就不发布，直接抛 BusinessException
         DataSourceDO dsDO = new DataSourceDO();
         dsDO.setDatasourceCode("dead");
         dsDO.setJdbcUrl("jdbc:mysql://nonexistent-host-9999:3306/db");

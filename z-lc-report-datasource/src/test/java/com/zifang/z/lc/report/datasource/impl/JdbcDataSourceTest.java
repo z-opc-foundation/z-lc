@@ -66,7 +66,7 @@ class JdbcDataSourceTest {
     @Test
     void unsafeIdentifier_rejected() {
         try (JdbcReportDataSource src = source()) {
-            // 标识符白名单在 z-util-jdbc (Identifiers), 非法名在任何 SQL 拼出之前就被拒
+            // 标识符白名单在 z-util-db (Identifiers), 非法名在任何 SQL 拼出之前就被拒
             assertThrows(IllegalArgumentException.class, () -> src.read("t; drop table x"));
             assertThrows(IllegalArgumentException.class, () -> src.schema("t_user`"));
         }

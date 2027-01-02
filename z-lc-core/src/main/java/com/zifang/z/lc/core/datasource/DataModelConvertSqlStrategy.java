@@ -41,7 +41,7 @@ public interface DataModelConvertSqlStrategy {
 
     /**
      * 取（或建）该数据源的连接池.
-     * <p>建池、驱动选择与探活由 z-util-jdbc {@code DataSourceRegistry} 承担：
+     * <p>建池、驱动选择与探活由 z-util-db {@code DataSourceRegistry} 承担：
      * 同一定义复用同一个池，定义变更则换绑并关闭旧池.
      *
      * @param dataSourceDO 数据源 DO

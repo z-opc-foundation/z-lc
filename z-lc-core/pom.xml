@@ -60,7 +60,7 @@
 
         <!-- z-util-core 提供 PageResult
              这里补的 exclusion 是迁移实测出来的（不是历史遗留）。完整口径写在本模块这一条上，
-             z-util-jdbc / z-util-http 与本仓 z-lc-common、z-lc-sdk 里那几条是同一件事的引用。
+             z-util-db / z-util-http 与本仓 z-lc-common、z-lc-sdk 里那几条是同一件事的引用。
              事情是：z-util-core:1.0.13 带着 log4j-slf4j2-impl:2.26.1 —— SLF4J **2.x** 那一支的桥，
              它的类名与 1.x 那支（log4j-slf4j-impl）逐字同名（org.apache.logging.slf4j.Log4jLoggerFactory /
              Log4jLogger / Log4jMDCAdapter），同一个 classpath 上先出现的那只赢；而 2.x 那一只里的
@@ -88,7 +88,7 @@
              为什么不在本模块排除 log4j-slf4j-impl 反过来留 2.x 那只：那等于替 design/web/admin 决定口径，
              而 design/web 的直接声明顺序（starter-log4j2 在 z-util-core 之前，树里 499<525、597<695）
              基线与迁移后一致，本来就没事。
-             这一条只覆盖 8 条路径里以 z-util-core 为入口的那 4 条，另 4 条走 z-util-jdbc→z-util-proxy /
+             这一条只覆盖 8 条路径里以 z-util-core 为入口的那 4 条，另 4 条走 z-util-db→z-util-proxy /
              z-util-http→z-util-proxy 与本仓 z-lc-sdk、z-lc-common，所以同一 exclusion 在那四处一起写了
              （实测路径清单见交付报告）。 -->
         <dependency>
@@ -103,11 +103,11 @@
         </dependency>
 
         <!-- 数据源注册/探活/方言/动态查询 (z-lc 不再自建造池与探活代码)
-             同上一条：z-util-jdbc:1.0.13 经 z-util-proxy / z-util-expr-sql 再到 z-util-core，
+             同上一条：z-util-db:1.0.13 经 z-util-proxy / z-util-expr-sql 再到 z-util-core，
              是 log4j-slf4j2-impl:2.26.1 进本模块 classpath 的另 3 条路径，必须一起摘。 -->
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-util-jdbc</artifactId>
+            <artifactId>z-util-db</artifactId>
             <exclusions>
                 <exclusion>
                     <groupId>org.apache.logging.log4j</groupId>

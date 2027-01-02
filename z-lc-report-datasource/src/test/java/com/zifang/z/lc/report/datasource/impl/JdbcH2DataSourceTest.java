@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * JDBC 源的方言化验证, 跑在 H2 内存库上 (无需外部实例)。
  * <p>
- * 建表用小写带引号标识符, 与 z-util-jdbc 的引用方式一致。库在测试里先建后注册:
+ * 建表用小写带引号标识符, 与 z-util-db 的引用方式一致。库在测试里先建后注册:
  * H2 的 mem 库带 DB_CLOSE_DELAY=-1, 建库连接关掉不影响后续连接。
  */
 class JdbcH2DataSourceTest {

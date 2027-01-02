@@ -95,7 +95,7 @@ public class DataModelConvertMysqlSqlStrategyH2Test {
         DataSource second = strategy.fetchDataSource(definition("lc", URL));
 
         assertSame(first, second);
-        assertTrue("连接池统一由 z-util-jdbc 建 ZPoolDataSource", first instanceof ZPoolDataSource);
+        assertTrue("连接池统一由 z-util-db 建 ZPoolDataSource", first instanceof ZPoolDataSource);
     }
 
     @Test

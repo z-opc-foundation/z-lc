@@ -9,7 +9,7 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 
 /**
- * z-util-jdbc 归一类型 → 引擎 FieldType，以及行值归一化。
+ * z-util-db 归一类型 → 引擎 FieldType，以及行值归一化。
  * <p>
  * 引擎只认 5 种列类型，比 JDBC 类型粗：TIMESTAMP/TIME/BINARY/OTHER 一律按字符串呈现，
  * DECIMAL 与浮点同为 DOUBLE（数值化由引擎按 Number 处理）。
