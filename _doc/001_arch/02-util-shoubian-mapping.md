@@ -3,6 +3,8 @@
 > 修订背景：第一版基于 z-util 目标 API 的方法签名罗列, 未读 `ZLcUtilDedupEquivalenceTest`。该测试是 2026-09 写好的回归锁, 已经把多数波次一类的真实差异钉死。本版以它为权威, 重写波次一结论。
 >
 > 2027-01-02 二次清理：`ZLcRSAUtil` / `ZLcIOUtil` / `ZLcTimeUtil` / `ZLcErrorUtil` / `ZLcExtendUtil` / `ZLcThreadPoolUtil` / `ZLcExportTxtUtil` 全仓零生产引用（仅自测与 dedup 锁），已连同单测与 dedup 用例删除；下文差异记录保留作历史归档。
+>
+> 2027-01-02 三次清理：`ZLcApprovalOpinionUtil` / `ZLcCommonTransformer` / `ZLcDataExportHandlerFactory` / `ZLcDataImportExportExecutor` / `ZLcDataImportExportUtil` / `ZLcExportRetryPolicy` / `ZLcExpressionParserUtil` / `ZLcExtensionMapAccessor` / `ZLcIDataExportHandler` / `ZLcIDataImportOrExportProcess` / `ZLcOrderNoGenerator` / `ZLcQlExpressionUtil` / `ZLcRequestUtils` / `ZLcSchemaUtil` / `ZLcSpelUtil` / `ZLcStarRocksStreamLoad` 共 16 个类全工作区零生产引用（仅自测与相互引用，形成死簇），已连同 17 个单测文件删除；D 组对应条目归档，不再保留。
 
 ## 口径
 
