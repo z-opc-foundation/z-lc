@@ -1,14 +1,7 @@
 package com.zifang.z.lc.common.utils;
 
-import com.zifang.z.lc.common.exception.ZLcPermissionLimitException;
-import com.zifang.util.core.encrypt.RsaUtil;
-import com.zifang.util.core.io.IOUtil;
-import com.zifang.util.core.io.file.FileContentUtil;
-import com.zifang.util.core.io.file.FileDirUtil;
-import com.zifang.util.core.lang.CollectionUtil;
 import com.zifang.util.core.resilience.Retry;
 import com.zifang.util.core.lang.StringUtil;
-import com.zifang.util.core.lang.concurrency.KeyAffinityExecutor;
 import com.zifang.util.core.lang.concurrency.MdcThreadPoolExecutor;
 import com.zifang.util.core.time.DateUtil;
 import com.zifang.util.core.time.LocalDateUtil;
@@ -16,27 +9,12 @@ import com.zifang.util.core.time.LocalDateTimeUtil;
 import org.junit.jupiter.api.Test;
 import org.slf4j.MDC;
 
-import javax.crypto.IllegalBlockSizeException;
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-import java.lang.reflect.Method;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.security.interfaces.RSAPublicKey;
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -127,17 +105,13 @@ class ZLcUtilDedupEquivalenceTest {
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd")));
     }
 
-    /** z-util 的 getTodayStartStr/getTodayEndStr 已修正为当日起止, ZLcTimeUtil 仅作薄委托. */
+    /** z-util 的 getTodayStartStr/getTodayEndStr 为当日起止. */
     @Test
-    void localTodayStartEndEquivalentToZUtil() {
+    void todayStartEndStrings() {
         assertThat(DateUtil.getTodayStartStr()).endsWith(" 00:00:00");
         assertThat(DateUtil.getTodayEndStr()).endsWith(" 23:59:59");
-        assertThat(ZLcTimeUtil.todayStart()).isEqualTo(DateUtil.getTodayStartStr());
-        assertThat(ZLcTimeUtil.todayEnd()).isEqualTo(DateUtil.getTodayEndStr());
-        assertThat(ZLcTimeUtil.todayStart())
-                .isEqualTo(LocalDate.now() + " 00:00:00");
-        assertThat(ZLcTimeUtil.todayEnd())
-                .isEqualTo(LocalDate.now() + " 23:59:59");
+        assertThat(DateUtil.getTodayStartStr()).isEqualTo(LocalDate.now() + " 00:00:00");
+        assertThat(DateUtil.getTodayEndStr()).isEqualTo(LocalDate.now() + " 23:59:59");
     }
 
     /** 顶掉 ZLcMDCThreadPoolExecutor：构造签名与池内传播一致, 且不再污染调用线程 MDC. */
@@ -255,173 +229,6 @@ class ZLcUtilDedupEquivalenceTest {
 
 
     /**
-     * ZLcRSAUtil 保留的四条实测依据：密钥字符串可互换、短载荷双向可解,
-     * 但 (1) z-util 只能生成 1024 位、(2) 本地不能分段加密超 117B 载荷、
-     * (3) z-util 加密用平台默认 charset 而解密写死 UTF-8.
-     */
-    @Test
-    void rsaLocalAndZUtilKeyStringsInterchangeableButLimitsDiffer() throws Exception {
-        Map<String, Object> zl1024 = ZLcRSAUtil.initKey(1024);
-        Map<String, Object> utilKeys = RsaUtil.genKeyPair();
-
-        // 同一份 KeyMap 上, Base64 密钥字符串两侧字节相同（standard base64, 无换行）
-        assertThat(ZLcRSAUtil.getPublicKeyStr(zl1024)).isEqualTo(RsaUtil.getPublicKey(zl1024));
-        assertThat(ZLcRSAUtil.getPrivateKeyStr(zl1024)).isEqualTo(RsaUtil.getPrivateKey(zl1024));
-        assertThat(ZLcRSAUtil.getPublicKeyStr(utilKeys)).isEqualTo(RsaUtil.getPublicKey(utilKeys));
-        assertThat(ZLcRSAUtil.getPrivateKeyStr(utilKeys)).isEqualTo(RsaUtil.getPrivateKey(utilKeys));
-        // 密钥 map 的槽位名也一致（RSAPublicKey / RSAPrivateKey）
-        assertThat(zl1024.keySet()).containsExactlyInAnyOrderElementsOf(utilKeys.keySet());
-
-        String pub = ZLcRSAUtil.getPublicKeyStr(zl1024);
-        String pri = ZLcRSAUtil.getPrivateKeyStr(zl1024);
-
-        // 验签闭环：本地生成的密钥对, 在 z-util 上签 + 验必须成立
-        byte[] preSign = "z-lc-approval-preSign".getBytes(StandardCharsets.UTF_8);
-        assertThat(RsaUtil.verify(preSign, pub, RsaUtil.sign(preSign, pri))).isTrue();
-        assertThat(RsaUtil.verify("tampered".getBytes(StandardCharsets.UTF_8), pub,
-                RsaUtil.sign(preSign, pri))).isFalse();
-
-        // 跨实现闭环：本地加密 -> z-util 解密（本地写 UTF-8, z-util 解密也读 UTF-8, 平台无关）
-        String ascii = "hello-rsa";
-        String cn = "低代码平台-中文载荷";
-        assertThat(RsaUtil.decryptDataWithPriKey(ZLcRSAUtil.encrypt(ascii, pub), pri)).isEqualTo(ascii);
-        assertThat(RsaUtil.decryptDataWithPriKey(ZLcRSAUtil.encrypt(cn, pub), pri)).isEqualTo(cn);
-        // z-util 加密 -> 本地解密（只在默认 charset=UTF-8 时成立, 见下方条件断言）
-        assertThat(ZLcRSAUtil.decrypt(RsaUtil.encryptedDataWithPubKey(ascii, pub), pri))
-                .isEqualTo(ascii);
-        assertThat(ZLcRSAUtil.decrypt(ZLcRSAUtil.encrypt(cn, pub), pri)).isEqualTo(cn);
-        if (Charset.defaultCharset().equals(StandardCharsets.UTF_8)) {
-            // z-util 的 encryptedDataWithPubKey 用 data.getBytes()（平台默认）,
-            // decryptDataWithPriKey 却写死 UTF-8 —— 非 UTF-8 默认平台上会乱码, 这是 z-util 侧缺陷.
-            assertThat(RsaUtil.decryptDataWithPriKey(
-                    RsaUtil.encryptedDataWithPubKey(cn, pub), pri)).isEqualTo(cn);
-        }
-
-        // 长度上限：本地单次 Cipher.doFinal, 超 117B 直接失败; z-util 分段可过
-        final StringBuilder big = new StringBuilder();
-        for (int i = 0; i < 40; i++) {
-            big.append("0123456789");
-        }
-        final String longPayload = big.toString();
-        final String fpub = pub;
-        final String fpri = pri;
-        assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-            public void call() throws Exception {
-                ZLcRSAUtil.encrypt(longPayload, fpub);
-            }
-        }).isInstanceOf(IllegalBlockSizeException.class);
-        assertThat(RsaUtil.decryptDataWithPriKey(
-                RsaUtil.encryptedDataWithPubKey(longPayload, fpub), fpri)).isEqualTo(longPayload);
-
-        // 密钥长度：z-util genKeyPair() 默认 2048, 本地按入参给
-        assertThat(((RSAPublicKey) ZLcRSAUtil.initKey(2048).get("RSAPublicKey"))
-                .getModulus().bitLength()).isEqualTo(2048);
-        assertThat(((RSAPublicKey) utilKeys.get("RSAPublicKey")).getModulus().bitLength())
-                .isEqualTo(2048);
-    }
-
-    /**
-     * ZLcIOUtil / ZLcExportTxtUtil 的错误契约与 z-util 相反：本地吞异常返回 null/""/false,
-     * z-util 一律抛 IOException; 建父目录、删不存在目录的行为也不一致.
-     */
-    @Test
-    void ioAndExportErrorContractsDiffer() throws Exception {
-        File dir = Files.createTempDirectory("zlc-dedup-io").toFile();
-        try {
-            File existing = new File(dir, "a.txt");
-            Files.write(existing.toPath(), "line1\nline2".getBytes(StandardCharsets.UTF_8));
-
-            // 正常读写字节一致
-            assertThat(ZLcIOUtil.readFile(existing.getAbsolutePath()))
-                    .isEqualTo(FileContentUtil.readString(existing.getAbsolutePath()))
-                    .isEqualTo("line1\nline2");
-            InputStream in = new ByteArrayInputStream("abc中文".getBytes(StandardCharsets.UTF_8));
-            assertThat(ZLcIOUtil.readStream(in))
-                    .isEqualTo(IOUtil.readString(new ByteArrayInputStream(
-                            "abc中文".getBytes(StandardCharsets.UTF_8)), "UTF-8"));
-
-            // 差异 1：读流出错 —— 本地返回 null, z-util 抛 IOException
-            assertThat(ZLcIOUtil.readStream(boomStream())).isNull();
-            assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-                public void call() throws Exception {
-                    IOUtil.readString(boomStream(), "UTF-8");
-                }
-            }).isInstanceOf(IOException.class);
-
-            // 差异 2：文件不存在 —— 本地返回 "", z-util 抛 FileNotFoundException
-            String missing = new File(dir, "nope.txt").getAbsolutePath();
-            assertThat(ZLcIOUtil.readFile(missing)).isEqualTo("");
-            assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-                public void call() throws Exception {
-                    FileContentUtil.readString(missing);
-                }
-            }).isInstanceOf(FileNotFoundException.class);
-
-            // 差异 3：写入时父目录不存在 —— 本地抛 RuntimeException, z-util 自动建父目录
-            File deepA = new File(dir, "no/such/x.txt");
-            File deepB = new File(dir, "no/such/y.txt");
-            assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-                public void call() {
-                    ZLcIOUtil.generateFile(deepA.getAbsolutePath(), "x");
-                }
-            }).isInstanceOf(RuntimeException.class);
-            FileContentUtil.writeString(deepB, "x");
-            assertThat(deepB).exists();
-
-            // 写字节一致（本地 FileWriter 走平台默认 charset, z-util 写死 UTF-8;
-            // 本机默认 UTF-8 才一致 —— 这条断言只在 UTF-8 默认平台上成立）
-            File wa = new File(dir, "w-a.txt");
-            File wb = new File(dir, "w-b.txt");
-            ZLcExportTxtUtil.exportTxtLocal("中文内容", wa.getAbsolutePath());
-            FileContentUtil.writeString(wb, "中文内容");
-            if (Charset.defaultCharset().equals(StandardCharsets.UTF_8)) {
-                assertThat(Files.readAllBytes(wa.toPath()))
-                        .isEqualTo(Files.readAllBytes(wb.toPath()));
-            }
-
-            // 差异 4：递归删 —— 本地返回 boolean 且吞错, z-util 返回 void 且抛 IOException
-            File t1 = new File(dir, "t1/inner");
-            t1.mkdirs();
-            Files.write(new File(t1, "x").toPath(), new byte[]{1});
-            assertThat(ZLcIOUtil.deleteDir(t1)).isTrue();
-            assertThat(t1).doesNotExist();
-            File t2 = new File(dir, "t2/inner");
-            t2.mkdirs();
-            Files.write(new File(t2, "x").toPath(), new byte[]{1});
-            FileDirUtil.deleteDir(t2);
-            assertThat(t2).doesNotExist();
-            assertThat(ZLcIOUtil.deleteDir(new File(dir, "ghost"))).isFalse();
-            FileDirUtil.deleteDir(new File(dir, "ghost2"));   // 不抛
-
-            // 差异 5：建目录 —— 本地忽略失败, z-util 抛 IOException
-            File notADir = new File(dir, "a-file");
-            Files.write(notADir.toPath(), new byte[]{1});   // 同名普通文件挡路 -> 建不出来
-            ZLcExportTxtUtil.createDirectory(new File(dir, "c1/c2").getAbsolutePath());
-            assertThat(new File(dir, "c1/c2")).isDirectory();
-            assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-                public void call() throws Exception {
-                    FileDirUtil.mkdirs(new File(notADir, "sub").getAbsolutePath());
-                }
-            }).isInstanceOf(IOException.class);
-            ZLcExportTxtUtil.createDirectory(new File(notADir, "sub").getAbsolutePath());
-            assertThat(notADir).isFile();   // 本地静默失败, 不抛
-
-            // 无对应：classpath 读取 + user.home 目录约定 + .txt 后缀约定
-            assertThat(ZLcExportTxtUtil.getFileName("report")).isEqualTo("report.txt");
-            assertThat(ZLcExportTxtUtil.getLocalDirectoryPath("z-lc-export"))
-                    .isEqualTo(System.getProperty("user.home") + File.separator + "z-lc-export");
-        } finally {
-            ZLcIOUtil.deleteDir(dir);
-        }
-    }
-
-    /**
-     * ZLcKeyOrderedExecutor 的路由算法与同 key 串行性和 z-util KeyAffinityExecutor 完全一致,
-     * 但 null 任务处理相反（本地抛 NPE, z-util 静默丢弃 = 会丢任务）,
-     * 且 z-util 打开了 allowCoreThreadTimeOut. 所以本类保留.
-     */
-
-    /**
      * ZLcTaskExecutionUtil 两份实现同名不同义, 且都不能直接换成 z-util Retry：
      * utils 那份 ignoreExceptions = "重试这些"（与 Retry.retryOn 同极性, 但会对 cause 解包后再判类型）,
      * aspect 那份 ignoreExceptions = "命中就立刻抛, 不再重试"（极性相反）.
@@ -508,76 +315,6 @@ class ZLcUtilDedupEquivalenceTest {
                 Retry.builder().maxAttempts(0);
             }
         }).isInstanceOf(IllegalArgumentException.class);
-    }
-
-    /**
-     * ZLcErrorUtil / ZLcExtendUtil / ZLcThreadPoolUtil 无 z-util 对应或异常类型不同：
-     * check 抛业务异常 ZLcPermissionLimitException（z-util Assert 只抛
-     * IllegalArgumentException）、requireNonNull 的消息是原文（z-util 会拼 " must not be null"）、
-     * autoFillExtend 的"空则建默认实例"语义 z-util 没有、三个预置线程池的容量配置 z-util 没有.
-     */
-    @Test
-    void errorExtendAndThreadPoolHaveNoEquivalent() {
-        assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-            public void call() {
-                ZLcErrorUtil.check(true, "无权限");
-            }
-        }).isInstanceOf(ZLcPermissionLimitException.class).hasMessage("无权限");
-
-        // z-util Assert.isTrue 抛 IllegalArgumentException —— 异常类型不同, 业务 catch 会被漏掉
-        assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-            public void call() {
-                com.zifang.util.core.lang.Assert.isTrue(false, "无权限");
-            }
-        }).isInstanceOf(IllegalArgumentException.class).hasMessage("无权限");
-
-        // requireNonNull：两侧都抛 IllegalArgumentException, 但消息文本不同（调用点/用例按原文断言）
-        assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-            public void call() {
-                ZLcErrorUtil.requireNonNull(null, "对象为空");
-            }
-        }).isInstanceOf(IllegalArgumentException.class).hasMessage("对象为空");
-        assertThatThrownBy(new org.assertj.core.api.ThrowableAssert.ThrowingCallable() {
-            public void call() {
-                com.zifang.util.core.lang.Assert.notNull(null, "对象为空");
-            }
-        }).isInstanceOf(IllegalArgumentException.class).hasMessage("对象为空 must not be null");
-
-        // autoFillExtend：空/"null"/非法 JSON 三态, z-util 无对应方法
-        assertThat(ZLcExtendUtil.autoFillExtend((String) null, Sample.class)).isNotNull();
-        assertThat(ZLcExtendUtil.autoFillExtend("null", Sample.class)).isNotNull();
-        assertThat(ZLcExtendUtil.autoFillExtend("{\"name\":\"x\"}", Sample.class).name).isEqualTo("x");
-        assertThat(ZLcExtendUtil.autoFillExtend((Sample) null, Sample.class)).isNotNull();
-        Sample had = new Sample();
-        assertThat(ZLcExtendUtil.autoFillExtend(had, Sample.class)).isSameAs(had);
-
-        // 预置线程池：容量/拒绝策略是本仓业务口径, z-util 无同名常量
-        assertThat(ZLcThreadPoolUtil.SIMPLE_EXECUTOR).isInstanceOf(ThreadPoolExecutor.class);
-        assertThat(((ThreadPoolExecutor) ZLcThreadPoolUtil.SIMPLE_EXECUTOR).getCorePoolSize())
-                .isEqualTo(30);
-        assertThat(((ThreadPoolExecutor) ZLcThreadPoolUtil.SIMPLE_EXECUTOR).getMaximumPoolSize())
-                .isEqualTo(300);
-        assertThat(ZLcThreadPoolUtil.IO_EXECUTOR).isNotNull();
-        assertThat(ZLcThreadPoolUtil.SCHEDULED_EXECUTOR).isNotNull();
-    }
-
-    /** autoFillExtend 用例载体（无 Lombok, 手写无参构造 + public 字段）. */
-    public static class Sample {
-        public String name;
-    }
-
-    private static InputStream boomStream() {
-        return new InputStream() {
-            private int i = 0;
-
-            @Override
-            public int read() throws IOException {
-                if (i++ > 2) {
-                    throw new IOException("boom");
-                }
-                return 'x';
-            }
-        };
     }
 
 }
