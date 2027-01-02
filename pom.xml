@@ -136,7 +136,7 @@
            io.github.yuku123:z-util-core / -jdbc / -http / -parser-json 等 18 格，
            面值全是 1.0.13（现读 z-boot-fleet-1.0.0.pom），与基线 tree 逐字相同 ⇒ 键与 4 处
            `<version>${util.version}</version>`（z-lc-common / -sdk / -design 的 z-util-core
-           三处）一起删，零漂移；后因 EL/OBJ 收口，z-util 抬到 1.2.23 并显式管理 z-util-expr-zlang/expr-sql。 -->
+           三处）一起删，零漂移；后因 EL/OBJ 收口，z-util 抬到 1.2.23 并显式管理 z-util-expr/expr-sql。 -->
 
     <dependencyManagement>
         <dependencies>
@@ -159,12 +159,12 @@
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-util-dsl-kernel</artifactId>
+                <artifactId>z-util-dsl</artifactId>
                 <version>1.2.23</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-util-expr-zlang</artifactId>
+                <artifactId>z-util-expr</artifactId>
                 <version>1.2.23</version>
             </dependency>
             <dependency>
@@ -429,8 +429,8 @@
                     z-boot-dependencies-1.0.19.pom:295-296），与迁移前逐字同值 ⇒ 删条目，并把
                     z-lc-design / z-lc-web 两处字面 <version>4.1.0</version>（trap 3）一起删，
                     两侧 tree 都是 4.1.0（同 z-meta/pom.xml:202-205）。
-                 5) z-util-expr-* 收口：EL/OBJ 模块已删除，形状引擎并入 z-util-expr-zlang；
-                    本仓显式 DM 钉 z-util-expr-zlang / z-util-expr-sql 1.2.23，不再由 fleet 下发旧坐标。
+                 5) z-util-expr-* 收口：EL/OBJ 模块已删除，形状引擎并入 z-util-expr；
+                    本仓显式 DM 钉 z-util-expr / z-util-expr-sql 1.2.23，不再由 fleet 下发旧坐标。
                  6) 三个数据源依赖统一走 z-boot-datasource-starter（这句原注释保留原意：
                     依赖口径没变，只是 starter 的版本改由 parent 下发）。 -->
             <dependency>

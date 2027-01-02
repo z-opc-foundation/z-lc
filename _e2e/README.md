@@ -323,7 +323,7 @@ dev(H2) 侧已经是对的，生产还没有。
   列白名单 + 函数白名单，绑字典的分组列自动带 `group_label`），
   并且**时间分桶在 SQL 里做**（`timeGroup` = DAY/MONTH/YEAR，可移植 `EXTRACT`；WEEK 故意不支持）。
 - `POST /api/lc/runtime/shape` 把这条链走完：库里拿原始行 → `/aggregate` 那套入参粗糙产出二维分组结果
-  → **ZLang 形状语言**（`z-util-expr-zlang`）把二维抬成视图要的高维结构（keyBy 成文档、order/limit 取 Top-N、
+  → **ZLang 形状语言**（`z-util-expr`）把二维抬成视图要的高维结构（keyBy 成文档、order/limit 取 Top-N、
   group+map 挂组内明细）。形状属于视图不属于实体，所以既不建表也不在前端拼。`shape` 就是一段 JSON 程序，
   入参直接继承 `AggregateQueryDTO`（`ShapeQueryDTO` 只多一个 `shape` 字段），口径与 `/aggregate` 同一个。
   程序写错（未知步骤/槽位取不到）一律 400 原样带回引擎的自解释报错，不退化成空结构。

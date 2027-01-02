@@ -23,7 +23,7 @@ public class WidgetSpec {
     private AggType agg;
     private List<WidgetFilter> filters;
     /**
-     * 对象整形程序 (z-util-expr-zlang 的 JSON 形状 spec): 把数据集的二维结果抬成任意高维结构。
+     * 对象整形程序 (z-util-expr 的 JSON 形状 spec): 把数据集的二维结果抬成任意高维结构。
      * <p>
      * 挂在部件上而不是数据集上: 数据集是二维的、可被多个部件共享与缓存, 而饼图要的扁平结构与
      * 树图要的嵌套结构是各部件自己的事。type=RAW 时产出即 {@code {type:'raw', value: <任意结构>}}。

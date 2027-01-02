@@ -4,7 +4,7 @@ package com.zifang.z.lc.report.common.schema;
  * 计算字段: 在内存表上追加派生列。
  * <p>
  * M1: expr 为表达式字符串, 暂不在执行链解析 (Table.assign(Expr) 已支持对象式计算列);
- * 字符串解析器后续接 z-util-expr-zlang (ZLang 表达式引擎), 本字段即为其入参契约。
+ * 字符串解析器后续接 z-util-expr (ZLang 表达式引擎), 本字段即为其入参契约。
  */
 public class ComputedField {
 

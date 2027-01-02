@@ -38,7 +38,7 @@
         <!-- RAW 部件: 二维明细 → 任意结构 -->
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-util-expr-zlang</artifactId>
+            <artifactId>z-util-expr</artifactId>
         </dependency>
     </dependencies>
 </project>
